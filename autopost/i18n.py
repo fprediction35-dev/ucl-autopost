@@ -1,28 +1,48 @@
 """Video overlay strings and caption text per language (league language; European cups English unless a Turkish club plays)."""
 
 OVERLAY = {
-    "en": {},  # the simulator's built-in English strings (and the default for keys missing below)
-    "tr": {"ask": "SENCE KİM KAZANIR? TAHMİNİNİ YAZ", "sub": "ABONE OL", "subSmall": "Her maç, başlamadan tahmin ediliyor", "who": "KİM KAZANIR?", "goal": "GOL!", "half": "DEVRE ARASI", "full": "MAÇ SONU", "pen": "PENALTI!", "saved": "KURTARDI!", "save": "KURTARIŞ!",
+    "en": {"ask": "GUESS THE SCORE IN THE COMMENTS"},  # other keys: the simulator's built-in English strings (the default for keys missing below)
+    "tr": {"ask": "SKOR TAHMİNİNİ YORUMA YAZ", "sub": "ABONE OL", "subSmall": "Her maç, başlamadan tahmin ediliyor", "who": "KİM KAZANIR?", "goal": "GOL!", "half": "DEVRE ARASI", "full": "MAÇ SONU", "pen": "PENALTI!", "saved": "KURTARDI!", "save": "KURTARIŞ!",
            "penMissed": "Penaltı kaçtı · ", "penGoal": "Penaltı · ", "yellow": "SARI KART · ", "red": "KIRMIZI KART · ",
            "live": "CANLI KAZANMA OLASILIĞI", "pre": "KAZANMA OLASILIĞI · VERİ MODELİ", "final": "MAÇ SONUCU", "draw": "BERABERLİK", "pctPre": True,
            "yellows": "SARI KARTLAR", "reds": "KIRMIZI KARTLAR"},
-    "es": {"ask": "¿QUIÉN GANA? DEJA TU PRONÓSTICO", "sub": "SUSCRÍBETE", "subSmall": "Cada partido, pronosticado antes del inicio", "who": "¿QUIÉN GANA?", "goal": "¡GOL!", "half": "DESCANSO", "full": "FINAL", "pen": "¡PENALTI!", "saved": "¡PARADO!", "save": "¡PARADA!",
+    "es": {"ask": "TU RESULTADO EN LOS COMENTARIOS", "sub": "SUSCRÍBETE", "subSmall": "Cada partido, pronosticado antes del inicio", "who": "¿QUIÉN GANA?", "goal": "¡GOL!", "half": "DESCANSO", "full": "FINAL", "pen": "¡PENALTI!", "saved": "¡PARADO!", "save": "¡PARADA!",
            "penMissed": "Penalti fallado · ", "penGoal": "Penalti · ", "yellow": "TARJETA AMARILLA · ", "red": "TARJETA ROJA · ",
            "live": "PROBABILIDAD DE VICTORIA EN VIVO", "pre": "PROBABILIDAD DE VICTORIA · MODELO", "final": "RESULTADO FINAL", "draw": "EMPATE",
            "yellows": "AMARILLAS", "reds": "ROJAS"},
-    "it": {"ask": "CHI VINCE? SCRIVI IL PRONOSTICO", "sub": "ISCRIVITI", "subSmall": "Ogni partita, pronosticata prima del fischio", "who": "CHI VINCE?", "goal": "GOL!", "half": "INTERVALLO", "full": "FINALE", "pen": "RIGORE!", "saved": "PARATO!", "save": "PARATA!",
+    "it": {"ask": "IL TUO RISULTATO NEI COMMENTI", "sub": "ISCRIVITI", "subSmall": "Ogni partita, pronosticata prima del fischio", "who": "CHI VINCE?", "goal": "GOL!", "half": "INTERVALLO", "full": "FINALE", "pen": "RIGORE!", "saved": "PARATO!", "save": "PARATA!",
            "penMissed": "Rigore sbagliato · ", "penGoal": "Rigore · ", "yellow": "CARTELLINO GIALLO · ", "red": "CARTELLINO ROSSO · ",
            "live": "PROBABILITÀ DI VITTORIA LIVE", "pre": "PROBABILITÀ DI VITTORIA · MODELLO", "final": "RISULTATO FINALE", "draw": "PAREGGIO",
            "yellows": "GIALLI", "reds": "ROSSI"},
-    "de": {"ask": "WER GEWINNT? SCHREIB DEINEN TIPP", "sub": "ABONNIEREN", "subSmall": "Jedes Spiel, vor dem Anpfiff simuliert", "who": "WER GEWINNT?", "goal": "TOR!", "half": "HALBZEIT", "full": "ABPFIFF", "pen": "ELFMETER!", "saved": "GEHALTEN!", "save": "PARADE!",
+    "de": {"ask": "SCHREIB DEINEN ERGEBNIS-TIPP", "sub": "ABONNIEREN", "subSmall": "Jedes Spiel, vor dem Anpfiff simuliert", "who": "WER GEWINNT?", "goal": "TOR!", "half": "HALBZEIT", "full": "ABPFIFF", "pen": "ELFMETER!", "saved": "GEHALTEN!", "save": "PARADE!",
            "penMissed": "Elfmeter verschossen · ", "penGoal": "Elfmeter · ", "yellow": "GELBE KARTE · ", "red": "ROTE KARTE · ",
            "live": "LIVE-SIEGWAHRSCHEINLICHKEIT", "pre": "SIEGWAHRSCHEINLICHKEIT · DATENMODELL", "final": "ENDERGEBNIS", "draw": "REMIS",
            "yellows": "GELBE KARTEN", "reds": "ROTE KARTEN"},
-    "fr": {"ask": "QUI GAGNE ? DONNE TON PRONO", "sub": "ABONNE-TOI", "subSmall": "Chaque match, simulé avant le coup d’envoi", "who": "QUI GAGNE ?", "goal": "BUT !", "half": "MI-TEMPS", "full": "FIN DU MATCH", "pen": "PENALTY !", "saved": "ARRÊTÉ !", "save": "ARRÊT !",
+    "fr": {"ask": "TON SCORE EN COMMENTAIRE", "sub": "ABONNE-TOI", "subSmall": "Chaque match, simulé avant le coup d’envoi", "who": "QUI GAGNE ?", "goal": "BUT !", "half": "MI-TEMPS", "full": "FIN DU MATCH", "pen": "PENALTY !", "saved": "ARRÊTÉ !", "save": "ARRÊT !",
            "penMissed": "Penalty manqué · ", "penGoal": "Penalty · ", "yellow": "CARTON JAUNE · ", "red": "CARTON ROUGE · ",
            "live": "PROBABILITÉ DE VICTOIRE EN DIRECT", "pre": "PROBABILITÉ DE VICTOIRE · MODÈLE", "final": "SCORE FINAL", "draw": "NUL",
            "yellows": "CARTONS JAUNES", "reds": "CARTONS ROUGES"},
 }
+
+# Closing call over the full-time screen. The same match is rendered separately per platform run, so the text can
+# differ: YouTube gets "subscribe" plus the exact-score promise (autopost/winners.py announces the winners there),
+# other platforms a "follow" call, because nobody announces winners on them.
+END_CALL = {
+    "en": {"sub": "SUBSCRIBE", "follow": "FOLLOW", "winners": "We name everyone who guesses the exact score", "small": "Every match predicted before kick-off"},
+    "tr": {"sub": "ABONE OL", "follow": "TAKİP ET", "winners": "Skoru tam bilenleri yorumlarda açıklıyoruz", "small": "Her maç, başlamadan tahmin ediliyor"},
+    "es": {"sub": "SUSCRÍBETE", "follow": "SÍGUENOS", "winners": "Nombramos a quien acierte el resultado exacto", "small": "Cada partido, pronosticado antes del inicio"},
+    "it": {"sub": "ISCRIVITI", "follow": "SEGUICI", "winners": "Annunciamo chi indovina il risultato esatto", "small": "Ogni partita, pronosticata prima del fischio"},
+    "de": {"sub": "ABONNIEREN", "follow": "FOLGEN", "winners": "Wer das genaue Ergebnis trifft, wird genannt", "small": "Jedes Spiel, vor dem Anpfiff simuliert"},
+    "fr": {"sub": "ABONNE-TOI", "follow": "SUIS-NOUS", "winners": "On annonce ceux qui trouvent le score exact", "small": "Chaque match, simulé avant le coup d’envoi"},
+}
+
+
+def overlay(lang, platforms):
+    """Overlay strings for one render: the language's strings plus the closing call for the run's platforms."""
+    e = END_CALL.get(lang, END_CALL["en"])
+    yt = list(platforms) == ["youtube"]
+    return {**OVERLAY.get(lang, {}), "endSub": e["sub"] if yt else e["follow"], "endSmall": e["winners"] if yt else e["small"]}
+
 
 COMP_NAME = {"UCL": "Champions League", "UEL": "Europa League", "UECL": "Conference League", "UNL": "Nations League", "UWCL": "Women's Champions League", "TR1": "Trendyol Süper Lig",
              "EN1": "Premier League", "ES1": "LaLiga", "IT1": "Serie A", "DE1": "Bundesliga", "FR1": "Ligue 1"}

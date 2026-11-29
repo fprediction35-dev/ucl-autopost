@@ -104,8 +104,9 @@ Bir platformu kapatmak için `config.json` içinde `"platforms"` altındaki değ
 
 ## YouTube Shorts düzeni
 
-- **Kanca ve döngü:** Videonun üstünde baştan sona "Sence kim kazanır? Tahminini yaz" bandı durur. Son saniyede görüntü ilk kareye geçer, video kendiliğinden kesintisiz tekrar başlar.
-- **Seçim ve saat:** YouTube'a günde en çok 5 video gider, maçtan 1–2 gün önce, İstanbul saatiyle ~15:00–23:00 arası beş slotta. Her slot o an açıktaki en güçlü maçı seçer.
+- **Kanca ve döngü:** Videonun üstünde baştan sona "Skor tahminini yoruma yaz" bandı durur. Son saniyede görüntü ilk kareye geçer, video kendiliğinden kesintisiz tekrar başlar.
+- **Seçim ve saat:** YouTube'a günde en çok 7 video gider (`youtube_selection.per_day`), maçtan 1–2 gün önce, İstanbul saatiyle ~15:00–23:00 arası saatlik slotlarda. Her slot o an açıktaki en güçlü maçı seçer; 7'ye ulaşınca kalan slotlar boş geçer.
+- **Video sonu çağrısı:** YouTube videolarında maç sonu ekranında "ABONE OL" ve "Skoru tam bilenleri yorumlarda açıklıyoruz", Instagram'da "TAKİP ET" görünür (`autopost/i18n.py` END_CALL).
 - **Oynatma listeleri:** Her video lig listesine, Avrupa kupalarında hafta listesine ("Champions League Matchday 5 Predictions"), Türk kulüplerinde kulüp listesine eklenir.
 - **Tahmin yorumu:** Bot her videoya "skorunu yaz, doğru bilenleri açıklayacağım" yorumunu yazar. **Sabitleme API ile yapılamıyor; YouTube Studio'dan elle sabitle.** Gerçek maçtan sonra `autopost/winners.py` skoru tam bilenleri bu yorumun altına yazar (`data/winners.json`).
 

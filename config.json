@@ -19,14 +19,14 @@
     "x": false
   },
   "platform_limits": {
-    "youtube": 5,
+    "youtube": 7,
     "instagram": 20,
     "tiktok": 15,
     "x": 4
   },
   "youtube_selection": {
     "min_score": 4,
-    "per_day": 5,
+    "per_day": 7,
     "_note": "autopost/interest.py scores each match (big clubs, derbies, national teams); the YouTube slots post only matches at or above min_score, best first"
   },
   "instagram_user_id": "17841456655424473",

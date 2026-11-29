@@ -4,8 +4,10 @@ on:
   schedule:
     # YouTube: a few strong matches a day in the evening slots; Instagram: one daily slot.
     # GitHub starts scheduled runs ~50 min late.
-    - cron: "12 11-19/2 * * *"  # YouTube: 5 slots, 11:12-19:12 UTC, start ~12:00-20:00 UTC = ~15:00-23:00 Istanbul
-                                  # (viewers' busiest hours). Each slot posts the strongest match still open, 1-2 days
+    - cron: "12 11-19 * * *"  # YouTube: hourly slots, 11:12-19:12 UTC, start ~12:00-20:00 UTC = ~15:00-23:00 Istanbul
+                                  # (viewers' busiest hours). One video per slot until youtube_selection.per_day (7) is reached;
+                                  # the last slots of the day only catch up when an earlier one posted nothing
+                                  # Each slot posts the strongest match still open, 1-2 days
                                   # before kick-off (autopost/interest.py, config youtube_selection)
     - cron: "7 8 * * *"   # 08:07 UTC = 11:07 Istanbul, starts ~12:00: Instagram (and other enabled platforms)
   workflow_dispatch:
@@ -116,7 +118,7 @@ jobs:
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
         run: |
           ARGS="--date ${{ steps.check.outputs.date }}"
-          if [ "${{ github.event.schedule }}" = "12 11-19/2 * * *" ]; then
+          if [ "${{ github.event.schedule }}" = "12 11-19 * * *" ]; then
             # announce who guessed last days' real scores first (never blocks posting)
             python -m autopost.winners || echo "::warning::winners announcement failed"
             ARGS="$ARGS --only youtube --backfill --new --select --limit 1 --days 2"
@@ -142,7 +144,7 @@ jobs:
           [ -f data/posted.json ] || exit 0
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --quiet -- data/posted.json data/winners.json && [ -z "$(git ls-files --others -- data/winners.json)" ] && exit 0
-          MSG="Posted matches ${{ steps.check.outputs.date }}${{ github.event.schedule == '12 11-19/2 * * *' && ' (youtube)' || github.event.schedule == '7 8 * * *' && ' (instagram)' || '' }}"
+          MSG="Posted matches ${{ steps.check.outputs.date }}${{ github.event.schedule == '12 11-19 * * *' && ' (youtube)' || github.event.schedule == '7 8 * * *' && ' (instagram)' || '' }}"
           T=$(mktemp -d)
           git show HEAD:data/posted.json > $T/base.json 2>/dev/null || echo '{}' > $T/base.json
           cp data/posted.json $T/mine.json
