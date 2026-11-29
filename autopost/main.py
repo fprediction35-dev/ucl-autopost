@@ -135,13 +135,15 @@ def main():
     limits = {} if a.only and not a.backfill else {p: cfg.get("platform_limits", {}).get(p, 999) for p in platforms}
     n = a.limit or max([limits.get(p, cfg.get("max_videos_per_day", 20)) for p in platforms] or [cfg.get("max_videos_per_day", 20)])
     if a.select:
-        sel = cfg.get("youtube_selection", {})
+        # each platform has its own <platform>_selection (per_day, min_score); YouTube's is the default
+        sels = {p: cfg.get(f"{p}_selection") or cfg.get("youtube_selection", {}) for p in platforms}
         today = dt.datetime.now(tz).date().isoformat()
-        for p in platforms:  # posts already made today by earlier slots count towards the daily number
+        for p, sel in sels.items():  # posts already made today by earlier slots count towards the daily number
             made = sum(1 for v in posted.values() if str(v.get(f"{p}_at", "")).startswith(today))
             n = min(n, max(0, sel.get("per_day", 5) - made))
             print(f"{p}: {made} posted today, daily target {sel.get('per_day', 5)}")
-        fx = [f for f in fx if interest.score(f, cfg) >= sel.get("min_score", 4)]
+        min_score = max([s.get("min_score", 4) for s in sels.values()] or [4])
+        fx = [f for f in fx if interest.score(f, cfg) >= min_score]
         elo = lambda k: data["teams"].get(k, {}).get("elo", 1450)
         # strongest first; a match on the window's first day gets a small lift because it is its last chance
         todo = sorted(fx, key=lambda f: (-(interest.score(f, cfg) + (0.5 if f["date"] == start.isoformat() else 0)),
@@ -154,7 +156,7 @@ def main():
     if not todo:
         return 0
 
-    out = ROOT / "out" / start.isoformat()
+    out = ROOT / "out" / start.isoformat() / "+".join(platforms)  # one folder per platform set: the end card differs
     out.mkdir(parents=True, exist_ok=True)
     jobs = [(f, *prepare(f, data, out, cfg, platforms)) for f in todo]
     pool = cf.ThreadPoolExecutor(a.workers or cfg.get("render_workers", 3))

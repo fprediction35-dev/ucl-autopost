@@ -86,7 +86,7 @@ Lig oynatma listeleri ve kanal adına otomatik ilk yorum için bağlantının `y
 2. İlk çalıştırmada "Render only" kutusu işaretli kalsın. Bu durumda video üretilir ama paylaşılmaz.
 3. Bitince sayfanın altındaki **Artifacts** bölümünden videoları ve açıklamaları indirip kontrol et.
 4. Sonra kutunun işaretini kaldır, `limit` alanına 1 yaz ve gerçek paylaşımı dene.
-5. Her şey yolundaysa başka bir şey yapmana gerek yok: zamanlayıcı her gün 09:30'da kendisi çalışır, maç olmayan günlerde hiçbir şey yapmaz.
+5. Her şey yolundaysa başka bir şey yapmana gerek yok: zamanlayıcı her gün İstanbul saatiyle ~15:00–23:00 arası saat başı kendisi çalışır (her seferinde YouTube'a ve Instagram'a birer video), maç olmayan günlerde hiçbir şey yapmaz.
 
 Bir platformu kapatmak için `config.json` içinde `"platforms"` altındaki değeri `false` yap.
 
@@ -99,6 +99,7 @@ Bir platformu kapatmak için `config.json` içinde `"platforms"` altındaki değ
 | `priority_teams` | Her zaman paylaşılacak takımlar |
 | `duration_seconds` | Maç süresi (gol ve devre araları ile video ~5–10 sn daha uzun olur; 16 sn → 20–30 sn'lik video) |
 | `youtube_selection` | YouTube'da yalnızca güçlü maçlar: `min_score` eşiği (puanlama `autopost/interest.py`: büyük kulüp, derbi, milli maç), `per_day` günlük video sayısı |
+| `instagram_selection` | Instagram için aynısı: `min_score` eşiği ve `per_day` günlük Reel sayısı. Reels akşam saatlerine yayılır, öğlen toplu paylaşım yok |
 | `music` | `hype` (heyecanlı), `epic` (marş havası) veya `none` |
 | `post_gap_minutes` | İki maçın paylaşımı arasındaki bekleme |
 

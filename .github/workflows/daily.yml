@@ -2,14 +2,13 @@ name: Daily match simulations
 
 on:
   schedule:
-    # YouTube: a few strong matches a day in the evening slots; Instagram: one daily slot.
+    # YouTube and Instagram: a few strong matches a day in the evening slots (one video per platform per slot).
     # GitHub starts scheduled runs ~50 min late.
-    - cron: "12 11-19 * * *"  # YouTube: hourly slots, 11:12-19:12 UTC, start ~12:00-20:00 UTC = ~15:00-23:00 Istanbul
-                                  # (viewers' busiest hours). One video per slot until youtube_selection.per_day (7) is reached;
+    - cron: "12 11-19 * * *"  # YouTube + Instagram: hourly slots, 11:12-19:12 UTC, start ~12:00-20:00 UTC = ~15:00-23:00 Istanbul
+                                  # (viewers' busiest hours). One video per slot until <platform>_selection.per_day (7) is reached;
                                   # the last slots of the day only catch up when an earlier one posted nothing
                                   # Each slot posts the strongest match still open, 1-2 days
                                   # before kick-off (autopost/interest.py, config youtube_selection)
-    - cron: "7 8 * * *"   # 08:07 UTC = 11:07 Istanbul, starts ~12:00: Instagram (and other enabled platforms)
   workflow_dispatch:
     inputs:
       date:
@@ -121,9 +120,13 @@ jobs:
           if [ "${{ github.event.schedule }}" = "12 11-19 * * *" ]; then
             # announce who guessed last days' real scores first (never blocks posting)
             python -m autopost.winners || echo "::warning::winners announcement failed"
-            ARGS="$ARGS --only youtube --backfill --new --select --limit 1 --days 2"
+            # one video per platform; each platform picks its own strongest open match (config <platform>_selection).
+            # Instagram renders separately: its end card says "follow" instead of the YouTube winners promise
+            rc=0
+            python -m autopost.main $ARGS --only youtube --backfill --new --select --limit 1 --days 2 || rc=$?
+            python -m autopost.main $ARGS --only instagram --backfill --new --select --limit 1 --days 2 || rc=$?
+            exit $rc
           fi
-          [ "${{ github.event.schedule }}" = "7 8 * * *" ] && ARGS="$ARGS --only instagram --backfill --new"
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
             python -m autopost.winners --dry-run --days 10 || true  # shows which real results are found, writes nothing
@@ -144,7 +147,7 @@ jobs:
           [ -f data/posted.json ] || exit 0
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --quiet -- data/posted.json data/winners.json && [ -z "$(git ls-files --others -- data/winners.json)" ] && exit 0
-          MSG="Posted matches ${{ steps.check.outputs.date }}${{ github.event.schedule == '12 11-19 * * *' && ' (youtube)' || github.event.schedule == '7 8 * * *' && ' (instagram)' || '' }}"
+          MSG="Posted matches ${{ steps.check.outputs.date }}${{ github.event.schedule == '12 11-19 * * *' && ' (youtube, instagram)' || '' }}"
           T=$(mktemp -d)
           git show HEAD:data/posted.json > $T/base.json 2>/dev/null || echo '{}' > $T/base.json
           cp data/posted.json $T/mine.json

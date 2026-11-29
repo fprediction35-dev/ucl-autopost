@@ -20,9 +20,14 @@
   },
   "platform_limits": {
     "youtube": 7,
-    "instagram": 20,
+    "instagram": 7,
     "tiktok": 15,
     "x": 4
+  },
+  "instagram_selection": {
+    "min_score": 3,
+    "per_day": 7,
+    "_note": "Instagram: same hourly evening slots as YouTube, one Reel per slot, strongest matches first (was 10-20 Reels in one burst at noon)"
   },
   "youtube_selection": {
     "min_score": 4,
