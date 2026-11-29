@@ -15,7 +15,7 @@ python -m autopost.main --only youtube --backfill --new --select  # YouTube slot
 import zlib, argparse, concurrent.futures as cf, datetime as dt, json, pathlib, re, subprocess, sys, time, traceback
 from zoneinfo import ZoneInfo
 from . import captions, interest, leagues, teams
-from .i18n import OVERLAY
+from .i18n import OVERLAY, overlay
 from .platforms import youtube, instagram, tiktok, x
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -55,7 +55,7 @@ def clash(c1, c2):
     return sum((x - y) ** 2 for x, y in zip(rgb(c1), rgb(c2))) ** 0.5 < 90
 
 
-def prepare(f, data, out, cfg):
+def prepare(f, data, out, cfg, platforms=()):
     comp = f["comp"]
     lang = leagues.lang(f)
     m = data["model"]
@@ -69,7 +69,7 @@ def prepare(f, data, out, cfg):
         meta[k] = dict(ti[k], elo=t.get("elo", 1450), n=t.get("n", 0), last=[])
     name = f"{comp.lower()}-{slug(f['home'])}-vs-{slug(f['away'])}"
     setup = out / f"{name}.setup.json"
-    setup.write_text(json.dumps({"meta": meta, "lang": OVERLAY[lang], "seed": zlib.crc32(f"{fid(f)}|{f['date']}".encode())}, ensure_ascii=False), encoding="utf8")
+    setup.write_text(json.dumps({"meta": meta, "lang": overlay(lang, platforms), "seed": zlib.crc32(f"{fid(f)}|{f['date']}".encode())}, ensure_ascii=False), encoding="utf8")
     return name, setup
 
 
@@ -156,7 +156,7 @@ def main():
 
     out = ROOT / "out" / start.isoformat()
     out.mkdir(parents=True, exist_ok=True)
-    jobs = [(f, *prepare(f, data, out, cfg)) for f in todo]
+    jobs = [(f, *prepare(f, data, out, cfg, platforms)) for f in todo]
     pool = cf.ThreadPoolExecutor(a.workers or cfg.get("render_workers", 3))
     futures = [pool.submit(render, f, name, setup, out, cfg) for f, name, setup in jobs]
 
