@@ -58,13 +58,10 @@ def build(info, fx, cfg):
     cta = L["ctas"][zlib.crc32(f"{h}{a}{fx['date']}".encode()) % len(L["ctas"])]
     head = f"{h} vs {a} | {cname}" + (f" · {stage}" if stage else "")
 
-    # "Prediction" first: ~40% of YouTube views come from search ("X vs Y prediction")
-    yt_title = f"{h} vs {a} {L['pred']} ⚽ {L['who']} {cname} {L['sim']}"
-    if len(yt_title) > 90:
-        yt_title = f"{h} vs {a} {L['pred']} ⚽ {cname}"
-    if len(yt_title) > 90:
-        yt_title = f"{h} vs {a} {L['pred']} ⚽"
-    yt_title += " #Shorts"
+    # "Prediction" first: ~40% of YouTube views come from search ("X vs Y prediction").
+    # Short titles (~50 chars) read whole in the Shorts feed; no hashtags in the title (they sit in the description).
+    yt_title = next((t for t in (f"{h} vs {a} {L['pred']} ⚽ {L['who']}", f"{h} vs {a} {L['pred']} ⚽",
+                                 f"{h} vs {a} {L['pred']}") if len(t) <= 50), f"{h} vs {a} {L['pred']}")
     lines = [head] + ([f"{L['real']}: {when}"] if when else []) + [f"{L['model']}: {odds}"]
     yt_desc = "\n".join(lines + ["", cta, L["subscribe"], "", L["disc"], "", " ".join(tags + ["#shorts"])])
     long = "\n".join([f"{h} vs {a} {L['pred']} ⚽ {L['who']}", f"{cname}" + (f" · {stage}" if stage else ""), f"{L['model']}: {odds}"]
