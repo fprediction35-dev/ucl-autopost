@@ -1,4 +1,9 @@
 {
+"DE1|borussia dortmund|GER|bayer leverkusen|GER": {
+"guesses": 0,
+"result": "1-2",
+"winners": 0
+},
 "EN1|arsenal|ENG|manchester city|ENG": {
 "guesses": 0,
 "result": "2-2",
@@ -49,6 +54,11 @@
 "result": "0-3",
 "winners": 0
 },
+"ES1|rc deportivo la coruna|ESP|barcelona|ESP": {
+"guesses": 0,
+"result": "1-5",
+"winners": 0
+},
 "IT1|ac milan|ITA|frosinone calcio|ITA": {
 "guesses": 0,
 "result": "5-1",
@@ -57,6 +67,11 @@
 "IT1|atalanta|ITA|inter|ITA": {
 "guesses": 0,
 "result": "4-4",
+"winners": 0
+},
+"IT1|como 1907|ITA|juventus|ITA": {
+"guesses": 0,
+"result": "3-0",
 "winners": 0
 },
 "TR1|konyaspor|TUR|besiktas|TUR": {
