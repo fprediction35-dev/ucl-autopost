@@ -69,9 +69,19 @@
 "result": "4-4",
 "winners": 0
 },
+"IT1|cagliari calcio|ITA|ac milan|ITA": {
+"guesses": 0,
+"result": "0-1",
+"winners": 0
+},
 "IT1|como 1907|ITA|juventus|ITA": {
 "guesses": 0,
 "result": "3-0",
+"winners": 0
+},
+"TR1|besiktas|TUR|galatasaray|TUR": {
+"guesses": 0,
+"result": "1-1",
 "winners": 0
 },
 "TR1|konyaspor|TUR|besiktas|TUR": {
