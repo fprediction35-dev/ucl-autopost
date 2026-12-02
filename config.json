@@ -40,5 +40,7 @@
   "render_workers": 3,
   "tiktok_privacy": "PUBLIC_TO_EVERYONE",
   "youtube_channel": "The Best Guessing Game",
-  "youtube_channel_id": "UCo9N-6iSUDTBhx8XXKohS6w"
+  "youtube_channel_id": "UCo9N-6iSUDTBhx8XXKohS6w",
+  "select_lookahead_days": 7,
+  "_select_lookahead_note": "slot runs (--select): when today+tomorrow have no strong open match, post the next strong fixture up to this many days later, so something goes out every day"
 }

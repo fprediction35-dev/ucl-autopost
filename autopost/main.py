@@ -144,6 +144,24 @@ def main():
             print(f"{p}: {made} posted today, daily target {sel.get('per_day', 5)}")
         min_score = max([s.get("min_score", 4) for s in sels.values()] or [4])
         fx = [f for f in fx if interest.score(f, cfg) >= min_score]
+        # post every day: when the window has no strong open match (midweek gap), look further ahead day by day
+        # (config select_lookahead_days) so the slot still posts the next strong fixture instead of nothing
+        extra = 0
+        while n > 0 and not fx and extra < cfg.get("select_lookahead_days", 7):
+            extra += 1
+            day = (end + dt.timedelta(days=extra)).isoformat()
+            more = [f for f in leagues.fixtures(data, day, day) if picked(f)
+                    and (not a.backfill or fid(f) in posted or a.match or a.new)
+                    and (not all(has(f, p) for p in a.only.split(",")) if a.backfill else fid(f) not in posted)]
+            if a.comps:
+                more = [f for f in more if f["comp"] in a.comps.split(",")]
+            for f in more:
+                if f["comp"] in ("UCL", "UEL", "UECL"):
+                    f["matchday"] = uefa_matchday(data, f["comp"], f["date"])
+            fx = [f for f in more if interest.score(f, cfg) >= min_score]
+        if extra and fx:
+            end = end + dt.timedelta(days=extra)
+            print(f"no strong open match in the window, looking ahead to {end}")
         elo = lambda k: data["teams"].get(k, {}).get("elo", 1450)
         # strongest first; a match on the window's first day gets a small lift because it is its last chance
         todo = sorted(fx, key=lambda f: (-(interest.score(f, cfg) + (0.5 if f["date"] == start.isoformat() else 0)),
