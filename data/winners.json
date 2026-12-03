@@ -9,6 +9,16 @@
 "result": "2-2",
 "winners": 0
 },
+"EN1|brentford|ENG|arsenal|ENG": {
+"guesses": 0,
+"result": "1-1",
+"winners": 0
+},
+"EN1|chelsea|ENG|crystal palace|ENG": {
+"guesses": 0,
+"result": "2-1",
+"winners": 0
+},
 "EN1|chelsea|ENG|leeds united|ENG": {
 "guesses": 0,
 "result": "1-4",
@@ -24,9 +34,19 @@
 "result": "4-0",
 "winners": 0
 },
+"EN1|liverpool|ENG|sunderland|ENG": {
+"guesses": 0,
+"result": "2-1",
+"winners": 0
+},
 "EN1|manchester city|ENG|fulham|ENG": {
 "guesses": 0,
 "result": "1-1",
+"winners": 0
+},
+"EN1|manchester city|ENG|leeds united|ENG": {
+"guesses": 0,
+"result": "2-0",
 "winners": 0
 },
 "EN1|manchester united|ENG|brentford|ENG": {
@@ -37,6 +57,11 @@
 "EN1|newcastle united|ENG|arsenal|ENG": {
 "guesses": 0,
 "result": "2-2",
+"winners": 0
+},
+"EN1|newcastle united|ENG|manchester united|ENG": {
+"guesses": 0,
+"result": "2-1",
 "winners": 0
 },
 "EN1|sunderland|ENG|tottenham hotspur|ENG": {
