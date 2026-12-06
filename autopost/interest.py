@@ -45,8 +45,10 @@ def team(k, priority):
     if k in priority:
         # the channel's own audience (Turkish big clubs, the national team). A priority club that is not a big
         # club (Trabzonspor) only gets a small lift: its matches against small sides drew almost no views
-        # (Trabzonspor vs Eyupspor: 4 views in 10 h, while Kocaelispor vs Fenerbahce passed 1.3K)
-        return 4 if k in BIG or k.endswith("|NAT") else 2
+        # (Trabzonspor vs Eyupspor: 4 views in 10 h, while Kocaelispor vs Fenerbahce passed 1.3K).
+        # 5 (was 4): Galatasaray/Fenerbahce videos grow the channel most (YouTube analytics 2026-12-06),
+        # so a Turkish big club against a small side now ranks with a big European fixture
+        return 5 if k in BIG or k.endswith("|NAT") else 2
     return 3 if k in BIG else 1 if k in MID else 0
 
 

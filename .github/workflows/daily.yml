@@ -4,6 +4,9 @@ on:
   schedule:
     # YouTube and Instagram: a few strong matches a day in the evening slots (one video per platform per slot).
     # GitHub starts scheduled runs ~50 min late.
+    # GitHub drops many scheduled runs (2026-12-02..06: only 1-2 of the 9 hourly slots started), so a second
+    # line at :42 gives each hour another chance; per_day (7) still caps the day and posted.json prevents reposts
+    - cron: "42 11-19 * * *"
     - cron: "12 11-19 * * *"  # YouTube + Instagram: hourly slots, 11:12-19:12 UTC, start ~12:00-20:00 UTC = ~15:00-23:00 Istanbul
                                   # (viewers' busiest hours). One video per slot until <platform>_selection.per_day (7) is reached;
                                   # the last slots of the day only catch up when an earlier one posted nothing
@@ -117,7 +120,7 @@ jobs:
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
         run: |
           ARGS="--date ${{ steps.check.outputs.date }}"
-          if [ "${{ github.event.schedule }}" = "12 11-19 * * *" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ]; then
             # announce who guessed last days' real scores first (never blocks posting)
             python -m autopost.winners || echo "::warning::winners announcement failed"
             # one video per platform; each platform picks its own strongest open match (config <platform>_selection).
@@ -147,7 +150,7 @@ jobs:
           [ -f data/posted.json ] || exit 0
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --quiet -- data/posted.json data/winners.json && [ -z "$(git ls-files --others -- data/winners.json)" ] && exit 0
-          MSG="Posted matches ${{ steps.check.outputs.date }}${{ github.event.schedule == '12 11-19 * * *' && ' (youtube, instagram)' || '' }}"
+          MSG="Posted matches ${{ steps.check.outputs.date }}${{ github.event_name == 'schedule' && ' (youtube, instagram)' || '' }}"
           T=$(mktemp -d)
           git show HEAD:data/posted.json > $T/base.json 2>/dev/null || echo '{}' > $T/base.json
           cp data/posted.json $T/mine.json
