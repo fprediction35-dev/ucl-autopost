@@ -25,15 +25,15 @@ OVERLAY = {
 }
 
 # Closing call over the full-time screen. The same match is rendered separately per platform run, so the text can
-# differ: YouTube gets "subscribe" plus the exact-score promise (autopost/winners.py announces the winners there),
+# differ: YouTube gets "subscribe" plus the follow-up promise (autopost/winners.py replies with the real score and the model's verdict),
 # other platforms a "follow" call, because nobody announces winners on them.
 END_CALL = {
-    "en": {"sub": "SUBSCRIBE", "follow": "FOLLOW", "winners": "We name everyone who guesses the exact score", "small": "Every match predicted before kick-off"},
-    "tr": {"sub": "ABONE OL", "follow": "TAKİP ET", "winners": "Skoru tam bilenleri yorumlarda açıklıyoruz", "small": "Her maç, başlamadan tahmin ediliyor"},
-    "es": {"sub": "SUSCRÍBETE", "follow": "SÍGUENOS", "winners": "Nombramos a quien acierte el resultado exacto", "small": "Cada partido, pronosticado antes del inicio"},
-    "it": {"sub": "ISCRIVITI", "follow": "SEGUICI", "winners": "Annunciamo chi indovina il risultato esatto", "small": "Ogni partita, pronosticata prima del fischio"},
-    "de": {"sub": "ABONNIEREN", "follow": "FOLGEN", "winners": "Wer das genaue Ergebnis trifft, wird genannt", "small": "Jedes Spiel, vor dem Anpfiff simuliert"},
-    "fr": {"sub": "ABONNE-TOI", "follow": "SUIS-NOUS", "winners": "On annonce ceux qui trouvent le score exact", "small": "Chaque match, simulé avant le coup d’envoi"},
+    "en": {"sub": "SUBSCRIBE", "follow": "FOLLOW", "winners": "Was the model right? Real score in the comments after the match", "small": "Every match predicted before kick-off"},
+    "tr": {"sub": "ABONE OL", "follow": "TAKİP ET", "winners": "Model tuttu mu? Maçtan sonra gerçek skor yorumlarda", "small": "Her maç, başlamadan tahmin ediliyor"},
+    "es": {"sub": "SUSCRÍBETE", "follow": "SÍGUENOS", "winners": "¿Acertó el modelo? Resultado real en los comentarios", "small": "Cada partido, pronosticado antes del inicio"},
+    "it": {"sub": "ISCRIVITI", "follow": "SEGUICI", "winners": "Il modello ci ha preso? Risultato vero nei commenti", "small": "Ogni partita, pronosticata prima del fischio"},
+    "de": {"sub": "ABONNIEREN", "follow": "FOLGEN", "winners": "Lag das Modell richtig? Echtes Ergebnis in den Kommentaren", "small": "Jedes Spiel, vor dem Anpfiff simuliert"},
+    "fr": {"sub": "ABONNE-TOI", "follow": "SUIS-NOUS", "winners": "Le modèle a-t-il eu raison ? Score réel en commentaire", "small": "Chaque match, simulé avant le coup d’envoi"},
 }
 
 
@@ -54,7 +54,7 @@ GENERIC_TAGS = {"en": ["football", "soccer", "simulation"], "tr": ["futbol", "si
                 "de": ["fußball", "simulation", "tipp"], "fr": ["football", "simulation", "pronostic"]}
 
 TXT = {
-    "en": dict(md_playlist="{c} Matchday {n} Predictions", team_playlist="{t} Match Predictions", playlist='{c} Predictions', comment="Write your exact score below (e.g. 2-1) 👇 After the real match I'll reply here with everyone who got it right 🏆", pred="Prediction", who="Who wins?", sim="simulation", model="Model", draw="Draw", md="Matchday", lp="League phase", real="Real match",
+    "en": dict(md_playlist="{c} Matchday {n} Predictions", team_playlist="{t} Match Predictions", playlist='{c} Predictions', comment="Write your exact score below (e.g. 2-1) 👇 After the real match I'll reply here with the real score, whether the model got it right, and everyone who guessed it 🏆", pred="Prediction", who="Who wins?", sim="simulation", model="Model", draw="Draw", md="Matchday", lp="League phase", real="Real match",
                simulated="simulated before kick-off",
                disc="Simulation from real results and an Elo-based model. Not the real match result.", subscribe="🔔 Subscribe: every big match predicted before kick-off",
                days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
@@ -63,7 +63,7 @@ TXT = {
                      "Think the model got it wrong? Tell us your score 👇", "Your prediction vs the simulation: comment below 👇",
                      "Who's winning this one? Write your score 👇", "Guess the final score before kick-off 👇",
                      "Bet you can beat the model. Comment your score 👇", "Meet us in the comments with your prediction 👇"]),
-    "tr": dict(md_playlist="{c} {n}. Hafta Maç Tahminleri", team_playlist="{t} Maç Tahminleri", playlist='{c} Maç Tahminleri', comment='Skor tahminini yaz (ör. 2-1) 👇 Gerçek maçtan sonra skoru tam bilenleri bu yorumun altında açıklayacağım 🏆', pred="Maç Tahmini", who="Kim kazanır?", sim="simülasyonu", model="Model", draw="Beraberlik", md="Hafta", lp="Lig aşaması", real="Gerçek maç",
+    "tr": dict(md_playlist="{c} {n}. Hafta Maç Tahminleri", team_playlist="{t} Maç Tahminleri", playlist='{c} Maç Tahminleri', comment='Skor tahminini yaz (ör. 2-1) 👇 Gerçek maçtan sonra bu yorumun altına gerçek skoru, modelin tutup tutmadığını ve tam bilenleri yazacağım 🏆', pred="Maç Tahmini", who="Kim kazanır?", sim="simülasyonu", model="Model", draw="Beraberlik", md="Hafta", lp="Lig aşaması", real="Gerçek maç",
                simulated="maç öncesi simüle edildi",
                disc="Gerçek sonuçlar ve Elo tabanlı modelle yapılan simülasyon. Gerçek maç sonucu değildir.", subscribe="🔔 Abone ol: her büyük maçın tahmini maçtan önce burada",
                days=["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
@@ -72,7 +72,7 @@ TXT = {
                      "Model yanıldı mı? Kendi skorunu yaz 👇", "Senin tahminin mi, simülasyon mu? Yorumlarda buluşalım 👇",
                      "Bu maçı kim alır? Skorunu yaz 👇", "Maç başlamadan skoru tahmin et 👇",
                      "Modeli geçebilir misin? Tahminini yaz 👇", "Yorumlarda buluşalım, tahminin ne? 👇"]),
-    "es": dict(md_playlist="Pronósticos {c} Jornada {n}", team_playlist="Pronósticos {t}", playlist='Pronósticos {c}', comment='Escribe tu resultado exacto (ej. 2-1) 👇 Tras el partido real responderé aquí con todos los que acierten 🏆', pred="Pronóstico", who="¿Quién gana?", sim="simulación", model="Modelo", draw="Empate", md="Jornada", lp="Fase liga", real="Partido real",
+    "es": dict(md_playlist="Pronósticos {c} Jornada {n}", team_playlist="Pronósticos {t}", playlist='Pronósticos {c}', comment='Escribe tu resultado exacto (ej. 2-1) 👇 Tras el partido real responderé aquí con el resultado, si el modelo acertó y quién lo adivinó 🏆', pred="Pronóstico", who="¿Quién gana?", sim="simulación", model="Modelo", draw="Empate", md="Jornada", lp="Fase liga", real="Partido real",
                simulated="simulado antes del partido",
                disc="Simulación basada en resultados reales y un modelo Elo. No es el resultado real.", subscribe="🔔 Suscríbete: cada gran partido pronosticado antes del inicio",
                days=["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
@@ -81,7 +81,7 @@ TXT = {
                      "¿Crees que el modelo falla? Dinos tu resultado 👇", "Tu pronóstico contra la simulación: comenta 👇",
                      "¿Quién se lleva este partido? Escribe tu resultado 👇", "Adivina el resultado antes del partido 👇",
                      "¿Puedes ganarle al modelo? Comenta tu resultado 👇", "Nos vemos en los comentarios con tu pronóstico 👇"]),
-    "it": dict(md_playlist="Pronostici {c} Giornata {n}", team_playlist="Pronostici {t}", playlist='Pronostici {c}', comment='Scrivi il risultato esatto (es. 2-1) 👇 Dopo la partita vera risponderò qui con chi ha indovinato 🏆', pred="Pronostico", who="Chi vince?", sim="simulazione", model="Modello", draw="Pareggio", md="Giornata", lp="Fase campionato", real="Partita reale",
+    "it": dict(md_playlist="Pronostici {c} Giornata {n}", team_playlist="Pronostici {t}", playlist='Pronostici {c}', comment='Scrivi il risultato esatto (es. 2-1) 👇 Dopo la partita vera risponderò qui con il risultato, se il modello ci ha preso e chi ha indovinato 🏆', pred="Pronostico", who="Chi vince?", sim="simulazione", model="Modello", draw="Pareggio", md="Giornata", lp="Fase campionato", real="Partita reale",
                simulated="simulata prima del calcio d'inizio",
                disc="Simulazione basata su risultati reali e un modello Elo. Non è il risultato reale.", subscribe="🔔 Iscriviti: ogni big match pronosticato prima del calcio d'inizio",
                days=["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"],
@@ -90,7 +90,7 @@ TXT = {
                      "Il modello sbaglia? Dicci il tuo risultato 👇", "Il tuo pronostico contro la simulazione: commenta 👇",
                      "Chi vince questa? Scrivi il tuo risultato 👇", "Indovina il risultato prima del fischio 👇",
                      "Riesci a battere il modello? Commenta il tuo risultato 👇", "Ci vediamo nei commenti con il tuo pronostico 👇"]),
-    "de": dict(md_playlist="{c} Spieltag {n} Prognosen", team_playlist="{t} Prognosen", playlist='{c} Prognosen', comment='Schreib dein genaues Ergebnis (z. B. 2-1) 👇 Nach dem echten Spiel nenne ich hier alle, die richtig lagen 🏆', pred="Prognose", who="Wer gewinnt?", sim="Simulation", model="Modell", draw="Remis", md="Spieltag", lp="Ligaphase", real="Echtes Spiel",
+    "de": dict(md_playlist="{c} Spieltag {n} Prognosen", team_playlist="{t} Prognosen", playlist='{c} Prognosen', comment='Schreib dein genaues Ergebnis (z. B. 2-1) 👇 Nach dem echten Spiel schreibe ich hier das Ergebnis, ob das Modell richtig lag, und wer es getroffen hat 🏆', pred="Prognose", who="Wer gewinnt?", sim="Simulation", model="Modell", draw="Remis", md="Spieltag", lp="Ligaphase", real="Echtes Spiel",
                simulated="vor dem Anpfiff simuliert",
                disc="Simulation auf Basis echter Ergebnisse und eines Elo-Modells. Nicht das echte Ergebnis.", subscribe="🔔 Abonnieren: jedes Topspiel vor Anpfiff prognostiziert",
                days=["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
@@ -99,7 +99,7 @@ TXT = {
                      "Liegt das Modell falsch? Sag uns dein Ergebnis 👇", "Dein Tipp gegen die Simulation: kommentiere 👇",
                      "Wer holt sich dieses Spiel? Schreib dein Ergebnis 👇", "Tippe das Ergebnis vor dem Anpfiff 👇",
                      "Schlägst du das Modell? Kommentiere deinen Tipp 👇", "Wir sehen uns in den Kommentaren mit deinem Tipp 👇"]),
-    "fr": dict(md_playlist="Pronostics {c} Journée {n}", team_playlist="Pronostics {t}", playlist='Pronostics {c}', comment='Donne ton score exact (ex. 2-1) 👇 Après le vrai match, je répondrai ici avec ceux qui ont trouvé 🏆', pred="Pronostic", who="Qui gagne ?", sim="simulation", model="Modèle", draw="Nul", md="Journée", lp="Phase de ligue", real="Vrai match",
+    "fr": dict(md_playlist="Pronostics {c} Journée {n}", team_playlist="Pronostics {t}", playlist='Pronostics {c}', comment='Donne ton score exact (ex. 2-1) 👇 Après le vrai match, je répondrai ici avec le score réel, si le modèle a eu raison et qui a trouvé 🏆', pred="Pronostic", who="Qui gagne ?", sim="simulation", model="Modèle", draw="Nul", md="Journée", lp="Phase de ligue", real="Vrai match",
                simulated="simulé avant le coup d'envoi",
                disc="Simulation basée sur des résultats réels et un modèle Elo. Ce n'est pas le vrai résultat.", subscribe="🔔 Abonne-toi : chaque grand match pronostiqué avant le coup d'envoi",
                days=["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],

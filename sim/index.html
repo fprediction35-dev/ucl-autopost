@@ -381,7 +381,7 @@ function updatePen(dt){
     else{p.hold-=dt;b.x-=u.x*320*dt;b.y-=u.y*320*dt;if(p.hold<=0){S.pen=null;S.msg=null;kickoff();S.phase='play';whistle(0.25);}}
   }
 }
-function resetMatch(){S.t=0;S.score=[0,0];S.phase='idle';S.hold=0;S.msg=null;S.halfDone=false;S.flash=null;S.parts=[];S.endHold=0;S.theta=-Math.PI/2;S.save=null;S.saveCd=0;S.keepers=[{s:0,vs:0},{s:0,vs:0}];S.liveP=null;S.cards=[[0,0],[0,0]];S.cardFlash=[[0,0],[0,0]];S.banner=null;S.pen=null;buildPlan();kickoff();}
+function resetMatch(){S.subT=0;S.t=0;S.score=[0,0];S.phase='idle';S.hold=0;S.msg=null;S.halfDone=false;S.flash=null;S.parts=[];S.endHold=0;S.theta=-Math.PI/2;S.save=null;S.saveCd=0;S.keepers=[{s:0,vs:0},{s:0,vs:0}];S.liveP=null;S.cards=[[0,0],[0,0]];S.cardFlash=[[0,0],[0,0]];S.banner=null;S.pen=null;buildPlan();kickoff();}
 // ---------- goals & goalkeepers ----------
 const KD=30,KH=46,KR=26;
 function goals(){return cfg.goals===2?[{off:0,def:1},{off:Math.PI,def:0}]:[{off:0,def:-1}];}
@@ -547,7 +547,7 @@ function tick(dt){
       if(S.phase==='play'){S.t+=dt;S.saveCd-=dt;
         checkEvents();
         const pending=cfg.mode==='data'&&(S.plan.length>0||S.events.some(e=>e.type==='pen'));
-        if(S.phase!=='play'){}else         if(!S.halfDone&&S.t>=cfg.dur/2){S.halfDone=true;S.phase='half';S.hold=HOLD.half;S.msg={big:LX.half,small:S.score.join(' - ')};whistle(0.9);}
+        if(S.phase!=='play'){}else         if(!S.halfDone&&S.t>=cfg.dur/2){S.halfDone=true;S.phase='half';S.hold=HOLD.half;S.msg={big:LX.half,small:S.score.join(' - ')};S.subT=HOLD.half+1.6;whistle(0.9);}
         else if(S.t>=cfg.dur&&!pending){S.phase='end';S.msg={big:LX.full,small:''};whistle(0.9);fadeMusic();S.endHold=OFF?HOLD.end+LOOP:2.8+END_CARD;}}
     }else if(S.phase==='pen'){updatePen(dt);
     }else if(S.phase==='goal'||S.phase==='half'){
@@ -558,6 +558,7 @@ function tick(dt){
   }
   for(const p of S.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=0.97;p.vy=p.vy*0.97+600*dt;p.life-=dt;}
   S.parts=S.parts.filter(p=>p.life>0);
+  if(S.subT>0)S.subT-=dt;
   if(S.flash){S.flash.t-=dt;if(S.flash.t<=0)S.flash=null;}
   if(S.save){S.save.t-=dt;if(S.save.t<=0)S.save=null;}
   if(S.banner){S.banner.t-=dt;if(S.banner.t<=0)S.banner=null;}
@@ -666,6 +667,12 @@ function draw(){
     ctx.strokeText(LX.who,0,0);ctx.fillText(LX.who,0,0);ctx.setTransform(1,0,0,1,0,0);
     ctx.font=`700 66px ${F}`;ctx.fillStyle='#fff';ctx.fillText(fit(`${t0.name} vs ${t1.name}`,980,66),540,C.y+100);ctx.restore();}
 
+  // half-time subscribe/follow pill: ~1/3 of viewers leave before the end card (YouTube analytics: 68% average viewed)
+  if(OFF&&LX.endSub&&S.subT>0&&S.phase!=='end'){const k=Math.min(1,S.subT*4,(HOLD.half+1.6-S.subT)*5);ctx.save();ctx.globalAlpha=k;
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`800 ${LX.endSub.length>10?60:72}px ${F}`;
+    const tw=Math.min(800,ctx.measureText(LX.endSub).width+90),y=C.y+260;
+    ctx.translate(540,y);ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=20;ctx.fillStyle='#e5322d';rr(-tw/2,-52,tw,104,30);ctx.fill();
+    ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.fillText(LX.endSub,0,4);ctx.restore();}
   // headless videos: subscribe/follow call under the full-time score (no separate card, so the Short still loops seamlessly)
   if(OFF&&S.phase==='end'&&LX.endSub){const t=HOLD.end+LOOP-S.endHold,k=Math.min(1,t*5);ctx.save();ctx.globalAlpha=k;
     ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`800 ${LX.endSub.length>10?84:100}px ${F}`;

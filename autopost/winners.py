@@ -1,5 +1,5 @@
-"""After the real match: read the YouTube comments, find who wrote the exact score, and announce them under the
-channel's own comment ("I'll reply here with everyone who got it right"). Pinning that comment stays manual
+"""After the real match: read the YouTube comments, find who wrote the exact score, and reply under the
+channel's own comment with the real score, whether the video's simulated score was right, and who guessed it. Pinning that comment stays manual
 (the YouTube API cannot pin).
 
 python -m autopost.winners            # announce every finished match posted to YouTube in the last days
@@ -22,14 +22,64 @@ ESPN = {"UCL": "uefa.champions", "UEL": "uefa.europa", "UECL": "uefa.europa.conf
         "UWCL": "uefa.wchampions", "TR1": "tur.1", "EN1": "eng.1", "ES1": "esp.1", "IT1": "ita.1", "DE1": "ger.1", "FR1": "fra.1"}
 SCORE = re.compile(r"(?<!\d)(\d{1,2})\s*[-–—:]\s*(\d{1,2})(?!\d)")
 
+# reply under the channel's comment after the real match: the real score, the model's verdict (when the video's
+# simulated score is known: posted.json youtube_sim), the exact-score guessers, and the model's running record.
+# Every finished match gets a reply now, also without guesses: the end card promises "was the model right?"
 TXT = {
-    "en": ("🏆 Real result: {m}. Exact score: {w}", "🏆 Real result: {m}. Nobody got the exact score this time, try the next one ⚽", " and {n} more"),
-    "tr": ("🏆 Gerçek skor: {m}. Skoru tam bilenler: {w}", "🏆 Gerçek skor: {m}. Bu sefer kimse tam skoru bilemedi, sıradaki maçta görüşürüz ⚽", " ve {n} kişi daha"),
-    "es": ("🏆 Resultado real: {m}. Acertaron el resultado exacto: {w}", "🏆 Resultado real: {m}. Nadie acertó el resultado exacto, ¡a por el siguiente! ⚽", " y {n} más"),
-    "it": ("🏆 Risultato reale: {m}. Hanno indovinato: {w}", "🏆 Risultato reale: {m}. Nessuno ha indovinato il risultato esatto, alla prossima ⚽", " e altri {n}"),
-    "de": ("🏆 Echtes Ergebnis: {m}. Genau richtig getippt: {w}", "🏆 Echtes Ergebnis: {m}. Diesmal hat niemand genau getippt, beim nächsten Spiel ⚽", " und {n} weitere"),
-    "fr": ("🏆 Score réel : {m}. Score exact trouvé par : {w}", "🏆 Score réel : {m}. Personne n'a trouvé le score exact, rendez-vous au prochain ⚽", " et {n} autres"),
+    "en": dict(real="🏆 Real score: {m}.", exact="Model said {s}: 🎯 exact score!", winner="Model said {s}: ✅ right winner.",
+               wrong="Model said {s}: ❌ wrong this time.", right="Exact score: {w}.", more=" and {n} more",
+               nobody="Nobody got the exact score.", record="Model record: right result in {k} of the last {n} matches.",
+               bye="See you at the next match ⚽"),
+    "tr": dict(real="🏆 Gerçek skor: {m}.", exact="Model {s} demişti: 🎯 tam skor!", winner="Model {s} demişti: ✅ kazananı bildi.",
+               wrong="Model {s} demişti: ❌ bu sefer yanıldı.", right="Skoru tam bilenler: {w}.", more=" ve {n} kişi daha",
+               nobody="Kimse tam skoru bilemedi.", record="Modelin karnesi: son {n} maçın {k} tanesinde sonucu bildi.",
+               bye="Sıradaki maçta görüşürüz ⚽"),
+    "es": dict(real="🏆 Resultado real: {m}.", exact="El modelo dijo {s}: 🎯 ¡resultado exacto!", winner="El modelo dijo {s}: ✅ acertó el ganador.",
+               wrong="El modelo dijo {s}: ❌ esta vez falló.", right="Acertaron el resultado exacto: {w}.", more=" y {n} más",
+               nobody="Nadie acertó el resultado exacto.", record="Balance del modelo: acertó el resultado en {k} de los últimos {n} partidos.",
+               bye="¡Nos vemos en el próximo partido! ⚽"),
+    "it": dict(real="🏆 Risultato reale: {m}.", exact="Il modello diceva {s}: 🎯 risultato esatto!", winner="Il modello diceva {s}: ✅ esito giusto.",
+               wrong="Il modello diceva {s}: ❌ stavolta ha sbagliato.", right="Hanno indovinato: {w}.", more=" e altri {n}",
+               nobody="Nessuno ha indovinato il risultato esatto.", record="Bilancio del modello: esito giusto in {k} delle ultime {n} partite.",
+               bye="Alla prossima partita ⚽"),
+    "de": dict(real="🏆 Echtes Ergebnis: {m}.", exact="Das Modell sagte {s}: 🎯 genau richtig!", winner="Das Modell sagte {s}: ✅ Tendenz richtig.",
+               wrong="Das Modell sagte {s}: ❌ diesmal daneben.", right="Genau richtig getippt: {w}.", more=" und {n} weitere",
+               nobody="Niemand hat genau getippt.", record="Bilanz des Modells: Tendenz richtig in {k} der letzten {n} Spiele.",
+               bye="Bis zum nächsten Spiel ⚽"),
+    "fr": dict(real="🏆 Score réel : {m}.", exact="Le modèle disait {s} : 🎯 score exact !", winner="Le modèle disait {s} : ✅ bon vainqueur.",
+               wrong="Le modèle disait {s} : ❌ raté cette fois.", right="Score exact trouvé par : {w}.", more=" et {n} autres",
+               nobody="Personne n'a trouvé le score exact.", record="Bilan du modèle : bon résultat dans {k} des {n} derniers matchs.",
+               bye="Rendez-vous au prochain match ⚽"),
 }
+
+
+def verdict(sim, res):
+    """'exact', 'winner' (same home win / draw / away win) or 'wrong'; None when the simulated score is unknown"""
+    m = SCORE.search(str(sim or ""))
+    if not m:
+        return None
+    g = (int(m.group(1)), int(m.group(2)))
+    sign = lambda x: (x[0] > x[1]) - (x[0] < x[1])
+    return "exact" if g == res else "winner" if sign(g) == sign(res) else "wrong"
+
+
+def reply_text(T, match, sim, model, right, guesses, done):
+    parts = [T["real"].format(m=match)]
+    if model:
+        parts.append(T[model].format(s=sim))
+    if right:
+        shown = right[:25]
+        parts.append(T["right"].format(w=", ".join(shown)) + (T["more"].format(n=len(right) - len(shown)) if len(right) > len(shown) else ""))
+    elif guesses:
+        parts.append(T["nobody"])
+    # running record over the last 20 matches with a known verdict (this one included)
+    recent = [d["model"] for _, d in sorted(done.items(), key=lambda kv: kv[1].get("date", ""))[-20:] if d.get("model")]
+    if len(recent) >= 5:
+        parts.append(T["record"].format(k=sum(1 for x in recent if x != "wrong"), n=len(recent)))
+    parts.append(T["bye"])
+    return " ".join(parts)
+
+
 
 
 def words(name):
@@ -138,7 +188,8 @@ def main():
         match = f"{names['home'][0]} {res[0]}-{res[1]} {names['away'][0]}"
         vid = link.rsplit("/", 1)[1].split()[0].split("?")[0]
         if a.dry_run:
-            print(f"  {k}: {match} ({link})")
+            sim = v.get("youtube_sim")
+            print(f"  {k}: {match} ({link})\n    " + reply_text(T, match, sim, verdict(sim, res), [], {}, done))
             continue
         try:
             cs = comments(tok, vid)
@@ -157,16 +208,15 @@ def main():
             if m:
                 guesses[author] = (name, (int(m.group(1)), int(m.group(2))))
         right = [name for name, g in guesses.values() if g == res]
-        if not guesses:
-            print(f"  {k}: {match}, no score guesses in the comments")
-            done[k] = {"result": f"{res[0]}-{res[1]}", "guesses": 0, "winners": 0}
-            continue
-        shown = right[:25]
-        text = (T[0].format(m=match, w=", ".join(shown)) + (T[2].format(n=len(right) - len(shown)) if len(right) > len(shown) else "")
-                if right else T[1].format(m=match))
+        sim = v.get("youtube_sim")
+        model = verdict(sim, res)
+        row = {"result": f"{res[0]}-{res[1]}", "guesses": len(guesses), "winners": len(right), "date": f["date"]}
+        if model:
+            row["model"] = model
+        text = reply_text(T, match, sim, model, right, guesses, {**done, k: row})
         h = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8"}
         try:
-            if mine:  # reply under the channel's own comment (the one promising this announcement)
+            if mine:  # reply under the channel's own comment (the one promising this follow-up)
                 r = requests.post(f"{API}/comments?part=snippet", headers=h, timeout=30,
                                   json={"snippet": {"parentId": mine[-1][0], "textOriginal": text}})
             else:
@@ -176,9 +226,9 @@ def main():
         except Exception as e:
             print(f"  {k}: announcement failed: {str(e)[:150]}")
             continue
-        done[k] = {"result": f"{res[0]}-{res[1]}", "guesses": len(guesses), "winners": len(right)}
+        done[k] = row
         sent += 1
-        print(f"  {k}: {match}, {len(right)}/{len(guesses)} right, announced")
+        print(f"  {k}: {match}, model {model or '?'}, {len(right)}/{len(guesses)} right, announced")
         DONE.write_text(json.dumps(done, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf8")
     if not a.dry_run:
         DONE.write_text(json.dumps(done, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf8")
