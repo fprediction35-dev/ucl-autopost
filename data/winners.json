@@ -158,6 +158,13 @@
 "result": "2-0",
 "winners": 0
 },
+"UCL|barcelona|ESP|manchester city|ENG": {
+"date": "2026-12-08",
+"guesses": 0,
+"model": "winner",
+"result": "2-1",
+"winners": 0
+},
 "UCL|brugge|BEL|liverpool|ENG": {
 "guesses": 0,
 "result": "0-3",
