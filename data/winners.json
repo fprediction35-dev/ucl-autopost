@@ -236,6 +236,20 @@
 "result": "2-2",
 "winners": 0
 },
+"UEL|ac milan|ITA|sunderland|ENG": {
+"date": "2026-12-10",
+"guesses": 0,
+"model": "wrong",
+"result": "3-0",
+"winners": 0
+},
+"UEL|bayer leverkusen|GER|besiktas|TUR": {
+"date": "2026-12-10",
+"guesses": 0,
+"model": "winner",
+"result": "4-0",
+"winners": 0
+},
 "UEL|besiktas|TUR|hapoel be'er sheva|ISR": {
 "guesses": 0,
 "result": "2-1",
