@@ -51,6 +51,13 @@
 "result": "2-1",
 "winners": 0
 },
+"EN1|manchester city|ENG|chelsea|ENG": {
+"date": "2026-12-12",
+"guesses": 0,
+"model": "wrong",
+"result": "3-3",
+"winners": 0
+},
 "EN1|manchester city|ENG|fulham|ENG": {
 "guesses": 0,
 "result": "1-1",
