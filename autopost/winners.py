@@ -12,7 +12,7 @@ Done matches are kept in data/winners.json.
 import argparse, datetime as dt, json, pathlib, re, sys, unicodedata
 from zoneinfo import ZoneInfo
 import requests
-from . import leagues
+from . import leagues, teams
 from .platforms import youtube
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -20,6 +20,8 @@ POSTED, DONE = ROOT / "data/posted.json", ROOT / "data/winners.json"
 API = youtube.API
 ESPN = {"UCL": "uefa.champions", "UEL": "uefa.europa", "UECL": "uefa.europa.conf", "UNL": "uefa.nations",
         "UWCL": "uefa.wchampions", "TR1": "tur.1", "EN1": "eng.1", "ES1": "esp.1", "IT1": "ita.1", "DE1": "ger.1", "FR1": "fra.1"}
+# English names ESPN uses that share no word with ours
+ESPN_ALIAS = {"1 koln|GER": "Cologne", "crvena zvezda|SRB": "Red Star"}
 SCORE = re.compile(r"(?<!\d)(\d{1,2})\s*[-–—:]\s*(\d{1,2})(?!\d)")
 
 # reply under the channel's comment after the real match: the real score, the model's verdict (when the video's
@@ -173,7 +175,9 @@ def main():
         parts = k.split("|")
         f = {"comp": parts[0], "h": "|".join(parts[1:3]), "a": "|".join(parts[3:5]), "date": v["date"]}
         disp = lambda key: data["display"].get(key, key.split("|")[0])
-        names = {"home": [disp(f["h"]), f["h"].split("|")[0]], "away": [disp(f["a"]), f["a"].split("|")[0]]}
+        # also the short display name: ESPN says "Lyon" / "Brest", openfootball "Olympique Lyonnais" / "Stade Brestois 29"
+        names = {s: [x for x in (disp(k), k.split("|")[0], teams.info(k, disp(k))["name"], ESPN_ALIAS.get(k)) if x]
+                 for s, k in (("home", f["h"]), ("away", f["a"]))}
         res = from_data(data, f)
         if res is None:
             try:
