@@ -127,6 +127,13 @@
 "result": "1-5",
 "winners": 0
 },
+"FR1|olympique lyonnais|FRA|olympique marseille|FRA": {
+"date": "2026-12-13",
+"guesses": 0,
+"model": "wrong",
+"result": "1-2",
+"winners": 0
+},
 "IT1|ac milan|ITA|frosinone calcio|ITA": {
 "guesses": 0,
 "result": "5-1",
