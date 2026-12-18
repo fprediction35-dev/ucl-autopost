@@ -483,6 +483,13 @@
 "youtube": "https://youtube.com/shorts/pC55PFEs5tM",
 "youtube_at": "2026-11-19T19:07+03:00"
 },
+"EN1|newcastle united|ENG|manchester city|ENG": {
+"at": "2026-12-19T00:06+03:00",
+"date": "2026-12-26",
+"youtube": "https://youtube.com/shorts/xcsZgPd_wow",
+"youtube_at": "2026-12-19T00:06+03:00",
+"youtube_sim": "1-1"
+},
 "EN1|newcastle united|ENG|manchester united|ENG": {
 "at": "2026-11-29T12:23+03:00",
 "date": "2026-12-02",
@@ -546,6 +553,13 @@
 "date": "2026-11-22",
 "instagram": "https://www.instagram.com/reel/Df9SSRoCBb4/",
 "instagram_at": "2026-11-20T12:02+03:00"
+},
+"ES1|athletic|ESP|real betis|ESP": {
+"at": "2026-12-19T00:08+03:00",
+"date": "2026-12-20",
+"instagram": "https://www.instagram.com/reel/DhGrrUcBat9/",
+"instagram_at": "2026-12-19T00:08+03:00",
+"instagram_sim": "1-2"
 },
 "ES1|atletico madrid|ESP|barcelona|ESP": {
 "at": "2026-11-07T12:13+03:00",
