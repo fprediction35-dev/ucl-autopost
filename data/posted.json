@@ -316,6 +316,9 @@
 "EN1|coventry city|ENG|chelsea|ENG": {
 "at": "2026-12-19T22:58+03:00",
 "date": "2026-12-27",
+"instagram": "https://www.instagram.com/reel/DhLUco8BZ9p/",
+"instagram_at": "2026-12-20T19:21+03:00",
+"instagram_sim": "0-2",
 "youtube": "https://youtube.com/shorts/NjSHfatD5gM",
 "youtube_at": "2026-12-19T22:58+03:00",
 "youtube_sim": "0-2"
@@ -590,6 +593,13 @@
 "youtube": "https://youtube.com/shorts/kqOUht_N-fY",
 "youtube_at": "2026-12-19T00:36+03:00",
 "youtube_sim": "1-3"
+},
+"EN1|tottenham hotspur|ENG|brighton & hove albion|ENG": {
+"at": "2026-12-20T19:20+03:00",
+"date": "2026-12-29",
+"youtube": "https://youtube.com/shorts/djics7SPB1s",
+"youtube_at": "2026-12-20T19:20+03:00",
+"youtube_sim": "3-0"
 },
 "EN1|tottenham hotspur|ENG|fulham|ENG": {
 "at": "2026-11-29T12:35+03:00",
