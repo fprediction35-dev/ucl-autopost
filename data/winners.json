@@ -150,9 +150,23 @@
 "result": "0-3",
 "winners": 0
 },
+"ES1|rc celta vigo|ESP|atletico madrid|ESP": {
+"date": "2026-12-20",
+"guesses": 0,
+"model": "exact",
+"result": "0-2",
+"winners": 0
+},
 "ES1|rc deportivo la coruna|ESP|barcelona|ESP": {
 "guesses": 0,
 "result": "1-5",
+"winners": 0
+},
+"ES1|rc deportivo la coruna|ESP|real madrid|ESP": {
+"date": "2026-12-20",
+"guesses": 0,
+"model": "winner",
+"result": "0-3",
 "winners": 0
 },
 "FR1|olympique lyonnais|FRA|olympique marseille|FRA": {
@@ -170,6 +184,13 @@
 "IT1|atalanta|ITA|inter|ITA": {
 "guesses": 0,
 "result": "4-4",
+"winners": 0
+},
+"IT1|atalanta|ITA|napoli|ITA": {
+"date": "2026-12-20",
+"guesses": 0,
+"model": "winner",
+"result": "2-2",
 "winners": 0
 },
 "IT1|cagliari calcio|ITA|ac milan|ITA": {
@@ -194,6 +215,13 @@
 "guesses": 0,
 "model": "wrong",
 "result": "1-1",
+"winners": 0
+},
+"TR1|besiktas|TUR|caykur rizespor|TUR": {
+"date": "2026-12-20",
+"guesses": 0,
+"model": "winner",
+"result": "3-0",
 "winners": 0
 },
 "TR1|besiktas|TUR|galatasaray|TUR": {
