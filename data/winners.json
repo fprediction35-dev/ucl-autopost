@@ -62,6 +62,13 @@
 "result": "1-1",
 "winners": 0
 },
+"EN1|hull city|ENG|liverpool|ENG": {
+"date": "2026-12-26",
+"guesses": 0,
+"model": "wrong",
+"result": "1-1",
+"winners": 0
+},
 "EN1|liverpool|ENG|manchester united|ENG": {
 "guesses": 0,
 "result": "4-0",
@@ -127,6 +134,13 @@
 "date": "2026-12-05",
 "guesses": 0,
 "result": "1-1",
+"winners": 0
+},
+"EN1|tottenham hotspur|ENG|bournemouth|ENG": {
+"date": "2026-12-26",
+"guesses": 0,
+"model": "wrong",
+"result": "1-0",
 "winners": 0
 },
 "EN1|tottenham hotspur|ENG|fulham|ENG": {

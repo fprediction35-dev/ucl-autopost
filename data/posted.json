@@ -205,6 +205,13 @@
 "youtube_at": "2026-12-10T04:45+03:00",
 "youtube_sim": "4-0"
 },
+"EN1|arsenal|ENG|brentford|ENG": {
+"at": "2026-12-27T00:06+03:00",
+"date": "2027-01-05",
+"youtube": "https://youtube.com/shorts/r7Mx0rQAAts",
+"youtube_at": "2026-12-27T00:06+03:00",
+"youtube_sim": "3-1"
+},
 "EN1|arsenal|ENG|hull city|ENG": {
 "at": "2026-11-05T12:48+03:00",
 "date": "2026-11-07",
@@ -1021,6 +1028,13 @@
 "date": "2026-11-08",
 "instagram": "https://www.instagram.com/reel/DfcA0vWHEPW/",
 "youtube": "https://youtube.com/shorts/m-kWQlKUcRA"
+},
+"FR1|lens|FRA|paris saint-germain|FRA": {
+"at": "2026-12-27T00:08+03:00",
+"date": "2027-01-03",
+"instagram": "https://www.instagram.com/reel/DhbSAE1pK-C/",
+"instagram_at": "2026-12-27T00:08+03:00",
+"instagram_sim": "0-3"
 },
 "FR1|lens|FRA|toulouse|FRA": {
 "at": "2026-11-18T14:03+03:00",
