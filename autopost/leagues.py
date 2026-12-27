@@ -440,9 +440,17 @@ def fixtures(data, start, end):
     return out
 
 
-def lang(f):
-    """Caption/overlay language: the league's own language; European cup matches are English unless a Turkish club plays
-    (the audience is mostly Turkish)."""
+def lang(f, forced=True):
+    """Caption/overlay language. config.json "language" (e.g. "tr") puts every video in one language; without it
+    (or with forced=False, for videos posted before that rule: their follow-up replies keep the video's language) the
+    league's own language, and European cup matches are English unless a Turkish club plays (the audience is mostly Turkish)."""
+    if forced:
+        try:
+            fixed = json.loads((ROOT / "config.json").read_text(encoding="utf8")).get("language")
+        except (OSError, ValueError):
+            fixed = None
+        if fixed:
+            return fixed
     if f["comp"] in ("UCL", "UEL", "UECL") and (f["h"].endswith("|TUR") or f["a"].endswith("|TUR")):
         return "tr"
     if f["comp"] == "UNL" and TURKEY in (f["h"], f["a"]):

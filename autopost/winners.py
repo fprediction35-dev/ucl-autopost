@@ -187,7 +187,7 @@ def main():
         if res is None:
             print(f"  {k}: no result yet")
             continue
-        lang = leagues.lang(f)
+        lang = v.get("lang") or leagues.lang(f, forced=False)  # the language the video was posted in
         T = TXT.get(lang, TXT["en"])
         match = f"{names['home'][0]} {res[0]}-{res[1]} {names['away'][0]}"
         vid = link.rsplit("/", 1)[1].split()[0].split("?")[0]
@@ -214,7 +214,11 @@ def main():
         right = [name for name, g in guesses.values() if g == res]
         sim = v.get("youtube_sim")
         model = verdict(sim, res)
-        row = {"result": f"{res[0]}-{res[1]}", "guesses": len(guesses), "winners": len(right), "date": f["date"]}
+        row = {"result": f"{res[0]}-{res[1]}", "guesses": len(guesses), "winners": len(right), "date": f["date"],
+               # for the follow-up video (autopost/followup.py): who guessed it, the names shown, the video's language
+               "right": right[:10], "names": [names["home"][0], names["away"][0]], "lang": lang}
+        if sim:
+            row["sim"] = sim
         if model:
             row["model"] = model
         text = reply_text(T, match, sim, model, right, guesses, {**done, k: row})

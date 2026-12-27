@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Tahminimiz tuttu mu?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&display=swap">
+<style>body{margin:0;background:#050816}canvas{display:block;width:540px;height:960px}</style>
+</head>
+<body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<script>
+// Follow-up Short after the real match: "was our prediction right?". Rendered frame by frame by render.js (--page sim/result.html)
+// through the same window.AUTO interface as sim/index.html: setup(o) once, frame(dt) per frame, audio() at the end.
+// o = {lang:{...}, home:{name,short,c1,c2}, away:{...}, comp, sim:[h,a], real:[h,a], verdict:'exact'|'winner'|'wrong'|null,
+//      right:[names], guesses:n, record:'...'|null, handle}
+(()=>{
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=1080,H=1920;
+const F='"Barlow Condensed","Arial Narrow",Impact,sans-serif';
+const DUR=10.5;  // seconds; the last 0.6 s fade back into the first frame so the Short loops without a cut
+const T={hook:1.5,model:1.1,roll:2.0,real:3.0,verdict:3.8,list:4.8,end:7.2};
+let O=null,t=0,FIRST=null;
+
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function fit(s,max,size,weight=800){ctx.font=`${weight} ${size}px ${F}`;if(ctx.measureText(s).width<=max)return s;while(s.length>1&&ctx.measureText(s+'…').width>max)s=s.slice(0,-1);return s+'…';}
+function fitSize(s,max,size,weight=800,min=30){while(size>min){ctx.font=`${weight} ${size}px ${F}`;if(ctx.measureText(s).width<=max)break;size-=2;}return size;}
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+const appear=(t0,len=0.3)=>ease((t-t0)/len);
+function lum(h){const c=h.replace('#','');const [r,g,b]=[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)/255);return 0.2126*r+0.7152*g+0.0722*b;}
+const vis=c=>lum(c)<0.18?'#ffffff':c;  // a near-black kit colour would vanish on the dark background
+
+function background(){
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1430');g.addColorStop(1,'#050816');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // the two clubs' colours as diagonal light from the top corners
+  [[O.home.c1,0],[O.away.c1,W]].forEach(([c,x])=>{const r=ctx.createRadialGradient(x,0,0,x,0,900);r.addColorStop(0,c+'88');r.addColorStop(1,c+'00');ctx.fillStyle=r;ctx.fillRect(0,0,W,H);});
+  ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=2;for(let y=-H;y<H*2;y+=90){ctx.beginPath();ctx.moveTo(0,y+t*40%90);ctx.lineTo(W,y+t*40%90+400);ctx.stroke();}
+}
+
+function badge(x,y,team,k){
+  ctx.save();ctx.globalAlpha*=k;ctx.translate(x,y);ctx.scale(0.7+0.3*k,0.7+0.3*k);
+  ctx.beginPath();ctx.arc(0,0,92,0,Math.PI*2);ctx.fillStyle=team.c1;ctx.fill();ctx.lineWidth=14;ctx.strokeStyle=team.c2;ctx.stroke();
+  ctx.fillStyle=lum(team.c1)>0.55?'#111':'#fff';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font=`800 ${fitSize(team.short,130,64)}px ${F}`;ctx.fillText(team.short,0,4);
+  ctx.font=`800 ${fitSize(team.name,300,50)}px ${F}`;ctx.fillStyle='#fff';ctx.fillText(team.name,0,140);ctx.restore();
+}
+
+function scoreRow(y,label,sc,k,colour,shake){
+  if(k<=0)return;ctx.save();ctx.globalAlpha=k;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='rgba(5,8,22,.78)';rr(140,y-110,800,220,40);ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=colour+'aa';ctx.stroke();
+  ctx.font=`700 44px ${F}`;ctx.fillStyle=colour;ctx.fillText(label,540,y-70);
+  ctx.font=`800 150px ${F}`;ctx.fillStyle='#fff';ctx.translate(shake?(Math.random()-0.5)*10:0,0);ctx.fillText(sc,540,y+30);ctx.restore();
+}
+
+function icon(kind,x,y,s){
+  ctx.save();ctx.translate(x,y);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=s*0.18;ctx.strokeStyle='#fff';ctx.beginPath();
+  if(kind==='wrong'){ctx.moveTo(-s*.32,-s*.32);ctx.lineTo(s*.32,s*.32);ctx.moveTo(s*.32,-s*.32);ctx.lineTo(-s*.32,s*.32);}
+  else if(kind==='exact'){ctx.arc(0,0,s*.38,0,Math.PI*2);ctx.moveTo(s*.16,0);ctx.arc(0,0,s*.16,0,Math.PI*2);}
+  else{ctx.moveTo(-s*.35,0);ctx.lineTo(-s*.1,s*.28);ctx.lineTo(s*.38,-s*.3);}
+  ctx.stroke();ctx.restore();
+}
+
+function draw(){
+  const L=O.lang;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;background();ctx.textAlign='center';ctx.textBaseline='middle';
+  // competition + date strip
+  ctx.font=`700 46px ${F}`;ctx.fillStyle='rgba(255,255,255,.8)';ctx.fillText(fit(O.comp||'',960,46,700),540,110);
+
+  // hook: big question, pops in, then settles near the top
+  const settle=ease((t-T.hook)/0.4),hy=330-120*settle,hs=(1+0.25*Math.max(0,1-t/0.22))*(1-0.28*settle)*(1+0.03*Math.sin(t*8)*(1-settle));
+  ctx.save();ctx.translate(540,hy);ctx.scale(hs,hs);const hsz=fitSize(L.title,1000,150);ctx.font=`800 ${hsz}px ${F}`;
+  ctx.lineWidth=14;ctx.lineJoin='round';ctx.strokeStyle='#000';ctx.fillStyle='#ffd34d';ctx.strokeText(L.title,0,0);ctx.fillText(L.title,0,0);ctx.restore();
+
+  // the clubs
+  const kb=appear(0.15,0.35),by=560-60*settle;
+  badge(250,by,O.home,kb);badge(830,by,O.away,kb);
+  ctx.save();ctx.globalAlpha=kb;ctx.font=`800 70px ${F}`;ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText('VS',540,by);ctx.restore();
+
+  // model's score, then the real one after a short roll
+  const yM=860,yR=1110;
+  scoreRow(yM,L.model,`${O.sim[0]} - ${O.sim[1]}`,appear(T.model),'#8fb3ff',false);
+  if(t>=T.roll){
+    const real=t>=T.real,k=appear(T.roll,0.25);
+    const sc=real?`${O.real[0]} - ${O.real[1]}`:`${Math.floor(Math.random()*5)} - ${Math.floor(Math.random()*5)}`;
+    scoreRow(yR,L.real,sc,k,'#ffd34d',!real);
+    if(real){const f=1-ease((t-T.real)/0.5);if(f>0){ctx.save();ctx.globalAlpha=f*0.6;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.restore();}}
+  }
+
+  // verdict pill
+  if(O.verdict&&t>=T.verdict){
+    const k=appear(T.verdict,0.25),col={exact:'#16a34a',winner:'#16a34a',wrong:'#e5322d'}[O.verdict],txt=L[O.verdict];
+    ctx.save();ctx.globalAlpha=k;ctx.translate(540,1340);const s=(1.4-0.4*k)*(1+0.03*Math.sin(t*7));ctx.scale(s,s);
+    const sz=fitSize(txt,700,84);ctx.font=`800 ${sz}px ${F}`;const tw=ctx.measureText(txt).width+200;
+    ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=24;ctx.fillStyle=col;rr(-tw/2,-75,tw,150,40);ctx.fill();ctx.shadowBlur=0;
+    icon(O.verdict,-tw/2+80,0,90);ctx.fillStyle='#fff';ctx.fillText(txt,40,5);ctx.restore();
+  }
+
+  // who guessed it (viewers' names from the comments) and the model's running record; gone under the closing call
+  if(t>=T.list){
+    const base=appear(T.list,0.3)*(1-ease((t-T.end)/0.3));
+    if(base>0){ctx.save();let y=1455;
+      if(O.right&&O.right.length){
+        ctx.globalAlpha=base;ctx.font=`700 44px ${F}`;ctx.fillStyle='#ffd34d';ctx.fillText(L.right,540,y);y+=60;
+        O.right.slice(0,3).forEach((n,i)=>{ctx.globalAlpha=base*appear(T.list+0.15*(i+1),0.25);
+          ctx.font=`700 50px ${F}`;ctx.fillStyle='#fff';ctx.fillText(fit(n,900,50,700),540,y);y+=56;});
+        ctx.globalAlpha=base;if(O.right.length>3){ctx.font=`600 40px ${F}`;ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText(L.more.replace('{n}',O.right.length-3),540,y);y+=50;}
+      }else if(O.guesses>0){ctx.globalAlpha=base;ctx.font=`700 50px ${F}`;ctx.fillStyle='#fff';ctx.fillText(fit(L.nobody,960,50,700),540,y);y+=70;}
+      if(O.record){ctx.globalAlpha=base;ctx.font=`600 ${fitSize(O.record,980,40,600,28)}px ${F}`;ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillText(O.record,540,Math.max(y+10,1560));}
+      ctx.restore();}
+  }
+
+  // closing call: subscribe, the next prediction is already on the channel
+  if(t>=T.end){
+    const k=appear(T.end,0.3),pulse=1+0.04*Math.sin((t-T.end)*8);ctx.save();ctx.globalAlpha=k;
+    ctx.font=`800 100px ${F}`;const tw=Math.min(900,ctx.measureText(L.sub).width+120);ctx.translate(540,1560);ctx.scale(pulse*(0.85+0.15*k),pulse*(0.85+0.15*k));
+    ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=24;ctx.fillStyle='#e5322d';rr(-tw/2,-72,tw,144,36);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.fillText(L.sub,0,5);
+    ctx.setTransform(1,0,0,1,0,0);const ss=fitSize(L.next,960,48,700);ctx.font=`700 ${ss}px ${F}`;const sw=ctx.measureText(L.next).width+60;
+    ctx.fillStyle='rgba(5,8,22,.85)';rr(540-sw/2,1665,sw,80,20);ctx.fill();ctx.fillStyle='#ffd34d';ctx.fillText(L.next,540,1706);ctx.restore();
+  }
+
+  ctx.font=`800 56px ${F}`;ctx.fillStyle='#fff';ctx.fillText(fit(`${O.home.name} vs ${O.away.name}`,960,56),540,1818);
+  if(O.handle){ctx.font=`600 44px ${F}`;ctx.fillStyle='rgba(255,255,255,.8)';ctx.fillText(O.handle,540,1874);}
+  if(FIRST&&t>DUR-0.6){ctx.globalAlpha=Math.min(1,(t-(DUR-0.6))/0.6);ctx.drawImage(FIRST,0,0);ctx.globalAlpha=1;}
+}
+
+// ---------- sound: synthesised straight into PCM (no audio context needed in headless Chromium) ----------
+function synth(sec){
+  const sr=44100,n=Math.ceil(sec*sr),L=new Float32Array(n),R=new Float32Array(n);
+  const add=(t0,len,fn,gain=1,pan=0)=>{const a=Math.floor(t0*sr),b=Math.min(n,a+Math.floor(len*sr));for(let i=a;i<b;i++){const v=fn((i-a)/sr)*gain;L[i]+=v*(1-pan)/1;R[i]+=v*(1+pan)/1;}};
+  const tone=(f,len,att=0.005,dec=4,type='sine')=>x=>{const env=Math.min(1,x/att)*Math.exp(-x*dec);const ph=2*Math.PI*f*x;
+    const w=type==='square'?Math.sign(Math.sin(ph))*0.5:type==='tri'?2/Math.PI*Math.asin(Math.sin(ph)):Math.sin(ph);return w*env;};
+  const kick=x=>Math.sin(2*Math.PI*(50+90*Math.exp(-x*30))*x)*Math.exp(-x*9);
+  const noise=dec=>x=>(Math.random()*2-1)*Math.exp(-x*dec);
+  // steady beat under the whole video (stops for the reveal hit)
+  for(let b=0;b<sec-0.8;b+=0.5){if(b>=T.roll&&b<T.real)continue;add(b,0.4,kick,0.55);if((b*2)%2===1)add(b,0.15,noise(40),0.12);}
+  // hook stab
+  [60,64,67,72].forEach(m=>add(0,0.9,tone(440*Math.pow(2,(m-69)/12),0.9,0.005,3,'tri'),0.12));
+  // drum roll speeding up before the real score
+  for(let x=T.roll,d=0.12;x<T.real;x+=d,d=Math.max(0.035,d*0.9))add(x,0.08,noise(35),0.22+0.25*(x-T.roll)/(T.real-T.roll));
+  // reveal hit + chord
+  add(T.real,0.9,kick,0.9);add(T.real,0.6,noise(8),0.25);
+  [48,55,60,64,67].forEach(m=>add(T.real,1.6,tone(440*Math.pow(2,(m-69)/12),1.6,0.01,2.2,'tri'),0.1));
+  // verdict: rising for right, falling for wrong
+  const up=O.verdict!=='wrong',seq=up?[72,76,79,84]:[67,63,60,55];
+  if(O.verdict)seq.forEach((m,i)=>add(T.verdict+i*0.09,0.5,tone(440*Math.pow(2,(m-69)/12),0.5,0.004,5,up?'square':'tri'),up?0.07:0.12));
+  // names popping in
+  (O.right||[]).slice(0,3).forEach((_,i)=>add(T.list+0.15*(i+1),0.2,tone(1200+i*150,0.2,0.002,18),0.08));
+  // end card swell
+  [60,67,72,76].forEach(m=>add(T.end,2.2,tone(440*Math.pow(2,(m-69)/12),2.2,0.05,1.4,'tri'),0.07));
+  // fade out at the very end
+  const fo=Math.floor((sec-0.6)*sr);for(let i=fo;i<n;i++){const g=1-(i-fo)/(n-fo);L[i]*=g;R[i]*=g;}
+  const out=new DataView(new ArrayBuffer(44+n*4)),S=(o,s)=>{for(let i=0;i<s.length;i++)out.setUint8(o+i,s.charCodeAt(i));};
+  S(0,'RIFF');out.setUint32(4,36+n*4,true);S(8,'WAVE');S(12,'fmt ');out.setUint32(16,16,true);out.setUint16(20,1,true);out.setUint16(22,2,true);
+  out.setUint32(24,sr,true);out.setUint32(28,sr*4,true);out.setUint16(32,4,true);out.setUint16(34,16,true);S(36,'data');out.setUint32(40,n*4,true);
+  let o=44;for(let i=0;i<n;i++){out.setInt16(o,Math.max(-1,Math.min(1,L[i]))*32767,true);out.setInt16(o+2,Math.max(-1,Math.min(1,R[i]))*32767,true);o+=4;}
+  const bytes=new Uint8Array(out.buffer);let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin);
+}
+
+window.AUTO={
+  setup(o){O=o;t=0;FIRST=null;
+    // same match -> same frames (the score roll uses Math.random)
+    let sd=(o.seed||1)>>>0;Math.random=function(){sd=sd+0x6D2B79F5|0;let x=Math.imul(sd^sd>>>15,1|sd);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296;};
+    ['home','away'].forEach(k=>{O[k].c1=O[k].c1.toLowerCase();O[k].c2=O[k].c2.toLowerCase();});
+    return{home:o.home.name,away:o.away.name,real:o.real,sim:o.sim,verdict:o.verdict};},
+  frame(dt){draw();if(!FIRST){FIRST=document.createElement('canvas');FIRST.width=W;FIRST.height=H;FIRST.getContext('2d').drawImage(cv,0,0);}
+    t+=dt;return{done:t>=DUR,t,score:O.real.slice()};},
+  audio(){return synth(t);}
+};
+})();
+</script>
+</body>
+</html>

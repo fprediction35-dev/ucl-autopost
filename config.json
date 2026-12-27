@@ -1,6 +1,8 @@
 {
   "handle": "@FootballPredictionGame",
   "timezone": "Europe/Istanbul",
+  "language": "tr",
+  "_language_note": "every new video and caption in this language, whatever the league (2026-12-27: one-language channel, so viewers who land on a video find the rest in their language too). null = the league's own language",
   "max_videos_per_day": 20,
   "priority_teams": [
     "turkey|NAT",
@@ -19,7 +21,7 @@
     "x": false
   },
   "platform_limits": {
-    "youtube": 7,
+    "youtube": 3,
     "instagram": 7,
     "tiktok": 15,
     "x": 4
@@ -31,7 +33,8 @@
   },
   "youtube_selection": {
     "min_score": 4,
-    "per_day": 7,
+    "per_day": 3,
+    "_per_day_note": "3 (was 7, 2026-12-27): a few strong matches a day in the first evening slots; average view % rose as the number fell",
     "_note": "autopost/interest.py scores each match (big clubs, derbies, national teams); the YouTube slots post only matches at or above min_score, best first"
   },
   "instagram_user_id": "17841456655424473",
@@ -41,6 +44,12 @@
   "tiktok_privacy": "PUBLIC_TO_EVERYONE",
   "youtube_channel": "The Best Guessing Game",
   "youtube_channel_id": "UCo9N-6iSUDTBhx8XXKohS6w",
+  "followup": {
+    "youtube": true,
+    "per_day": 2,
+    "days": 3,
+    "_note": "autopost/followup.py: after the real match a short 'Tahminimiz tuttu mu?' video (real score, the model's score, who guessed it). Runs after the prediction slot, so predictions always get the upload first; per_day keeps the channel under YouTube's daily upload limit (~10)"
+  },
   "select_lookahead_days": 7,
   "_select_lookahead_note": "slot runs (--select): when today+tomorrow have no strong open match, post the next strong fixture up to this many days later, so something goes out every day"
 }

@@ -1,4 +1,5 @@
 // Renders one simulated match to a 1080x1920 MP4 (H.264 + AAC), frame by frame, independent of machine speed.
+// --page sim/result.html renders the after-match follow-up instead of a simulation (same window.AUTO interface).
 // Usage: node render.js --home "Galatasaray" --away "Stuttgart" --out out/gs-vfb.mp4 [--dur 60] [--fps 30] [--music hype] [--handle @channel] [--meta setup.json with {meta, lang}]
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -13,7 +14,7 @@ fs.mkdirSync(path.dirname(out), { recursive: true });
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const page = await browser.newPage({ viewport: { width: 1300, height: 1000 } });
   page.on('pageerror', e => console.error('page error:', e.message));
-  await page.goto('file://' + path.resolve(__dirname, 'sim/index.html'));
+  await page.goto('file://' + path.resolve(__dirname, args.page || 'sim/index.html'));
   await page.waitForFunction(() => window.AUTO, null, { timeout: 15000 });
   await page.evaluate(() => document.fonts && document.fonts.ready);
   const info = await page.evaluate(o => window.AUTO.setup(o), { home: args.home, away: args.away, dur, music: args.music || 'hype', handle: args.handle || '', goals: +(args.goals || 2), ...(args.meta ? JSON.parse(fs.readFileSync(args.meta, 'utf8')) : {}) });

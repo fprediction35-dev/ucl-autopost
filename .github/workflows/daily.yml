@@ -5,10 +5,10 @@ on:
     # YouTube and Instagram: a few strong matches a day in the evening slots (one video per platform per slot).
     # GitHub starts scheduled runs ~50 min late.
     # GitHub drops many scheduled runs (2026-12-02..06: only 1-2 of the 9 hourly slots started), so a second
-    # line at :42 gives each hour another chance; per_day (7) still caps the day and posted.json prevents reposts
+    # line at :42 gives each hour another chance; per_day (YouTube 3, Instagram 7) still caps the day and posted.json prevents reposts
     - cron: "42 11-19 * * *"
     - cron: "12 11-19 * * *"  # YouTube + Instagram: hourly slots, 11:12-19:12 UTC, start ~12:00-20:00 UTC = ~15:00-23:00 Istanbul
-                                  # (viewers' busiest hours). One video per slot until <platform>_selection.per_day (7) is reached;
+                                  # (viewers' busiest hours). One video per slot until <platform>_selection.per_day is reached;
                                   # the last slots of the day only catch up when an earlier one posted nothing
                                   # Each slot posts the strongest match still open, 1-2 days
                                   # before kick-off (autopost/interest.py, config youtube_selection)
@@ -128,11 +128,15 @@ jobs:
             rc=0
             python -m autopost.main $ARGS --only youtube --backfill --new --select --limit 1 --days 2 || rc=$?
             python -m autopost.main $ARGS --only instagram --backfill --new --select --limit 1 --days 2 || rc=$?
+            # after the predictions: "Tahminimiz tuttu mu?" follow-up Shorts for finished matches (config followup.per_day).
+            # Never fails the run: predictions matter more
+            python -m autopost.followup --limit 1 || echo "::warning::follow-up video failed"
             exit $rc
           fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
             python -m autopost.winners --dry-run --days 10 || true  # shows which real results are found, writes nothing
+            python -m autopost.followup --dry-run --limit 2 || true  # renders follow-up videos, uploads nothing
           fi
           [ -n "${{ inputs.only }}" ] && ARGS="$ARGS --only ${{ inputs.only }}"
           [ -n "${{ inputs.limit }}" ] && ARGS="$ARGS --limit ${{ inputs.limit }}"
