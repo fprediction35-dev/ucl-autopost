@@ -17,7 +17,7 @@ def playlists(fx, cfg, h, a, cname):
     """Playlists move viewers on to the next video: the competition, the European matchday, and the channel's own
     clubs (config priority_teams) each get one, in the competition's language."""
     comp = fx["comp"]
-    P = TXT[COMPS[comp]["lang"]]
+    P = TXT[fixture_lang(fx)]
     out = [P["playlist"].format(c=COMP_NAME[comp])]  # one per competition
     if comp in ("UCL", "UEL", "UECL", "UWCL") and fx.get("matchday"):
         out.append(P["md_playlist"].format(c=COMP_NAME[comp], n=fx["matchday"]))

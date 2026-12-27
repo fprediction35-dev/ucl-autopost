@@ -231,7 +231,7 @@ def main():
             # manual single-platform tests (--only) do not mark a match as done for the daily run
             if not a.only and any(not str(v).startswith(("FAILED", "skipped")) for v in row["posts"].values()):
                 now = dt.datetime.now(tz).isoformat(timespec="minutes")
-                posted[fid(f)] = {"date": f["date"], "at": now, **row["posts"],
+                posted[fid(f)] = {"date": f["date"], "at": now, "lang": leagues.lang(f), **row["posts"],
                                   **{f"{p}_at": now for p, v in row["posts"].items() if done(v)},
                                   **{f"{p}_sim": row["simulated"] for p, v in row["posts"].items() if done(v)}}
                 POSTED.write_text(json.dumps(posted, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf8")
@@ -239,7 +239,7 @@ def main():
                 new = {p: v for p, v in row["posts"].items() if done(v)}
                 if new:
                     now = dt.datetime.now(tz).isoformat(timespec="minutes")
-                    posted.setdefault(fid(f), {"date": f["date"], "at": now}).update(new, **{f"{p}_at": now for p in new},
+                    posted.setdefault(fid(f), {"date": f["date"], "at": now, "lang": leagues.lang(f)}).update(new, **{f"{p}_at": now for p in new},
                                                                                        **{f"{p}_sim": row["simulated"] for p in new})
                     POSTED.write_text(json.dumps(posted, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf8")
         report.append(row)

@@ -110,6 +110,8 @@ Bir platformu kapatmak için `config.json` içinde `"platforms"` altındaki değ
 - **Video sonu çağrısı:** YouTube videolarında maç sonu ekranında "ABONE OL" ve "Skoru tam bilenleri yorumlarda açıklıyoruz", Instagram'da "TAKİP ET" görünür (`autopost/i18n.py` END_CALL).
 - **Oynatma listeleri:** Her video lig listesine, Avrupa kupalarında hafta listesine ("Champions League Matchday 5 Predictions"), Türk kulüplerinde kulüp listesine eklenir.
 - **Tahmin yorumu:** Bot her videoya "skorunu yaz, doğru bilenleri açıklayacağım" yorumunu yazar. **Sabitleme API ile yapılamıyor; YouTube Studio'dan elle sabitle.** Gerçek maçtan sonra `autopost/winners.py` skoru tam bilenleri bu yorumun altına yazar (`data/winners.json`).
+- **Takip videosu ("Tahminimiz tuttu mu?"):** Sonuç açıklandıktan sonra `autopost/followup.py` 10 saniyelik bir Short yükler: modelin skoru, gerçek skor, tuttu/tutmadı ve skoru tam bilen yorumcular (`sim/result.html`). Günde en fazla `followup.per_day` (2), tahmin videosundan sonra; kapatmak için `config.json` → `followup.youtube: false`. Önizleme: `python -m autopost.followup --dry-run`.
+- **Dil:** `config.json` → `language: "tr"` tüm yeni videoları ve açıklamaları ligden bağımsız Türkçe yapar. `null` yaparsan her lig kendi dilinde olur.
 
 ## Sınırlar
 
