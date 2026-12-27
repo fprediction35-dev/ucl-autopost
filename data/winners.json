@@ -120,6 +120,13 @@
 "result": "2-2",
 "winners": 0
 },
+"EN1|newcastle united|ENG|manchester city|ENG": {
+"date": "2026-12-26",
+"guesses": 0,
+"model": "wrong",
+"result": "1-2",
+"winners": 0
+},
 "EN1|newcastle united|ENG|manchester united|ENG": {
 "guesses": 0,
 "result": "2-1",
