@@ -216,6 +216,8 @@
 },
 "EN1|tottenham hotspur|ENG|brighton & hove albion|ENG": {
 "date": "2026-12-29",
+"followup": "https://youtube.com/shorts/nl6Y7AZCcRg",
+"followup_at": "2026-12-30T04:00+03:00",
 "guesses": 0,
 "lang": "en",
 "model": "wrong",
