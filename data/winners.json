@@ -94,6 +94,22 @@
 "result": "1-1",
 "winners": 0
 },
+"EN1|everton|ENG|manchester city|ENG": {
+"date": "2026-12-29",
+"followup": "https://youtube.com/shorts/YJWFQralbNA",
+"followup_at": "2026-12-30T03:31+03:00",
+"guesses": 0,
+"lang": "en",
+"model": "wrong",
+"names": [
+"Everton FC",
+"Manchester City FC"
+],
+"result": "0-0",
+"right": [],
+"sim": "1-2",
+"winners": 0
+},
 "EN1|hull city|ENG|liverpool|ENG": {
 "date": "2026-12-26",
 "guesses": 0,
@@ -196,6 +212,20 @@
 "guesses": 0,
 "model": "wrong",
 "result": "1-0",
+"winners": 0
+},
+"EN1|tottenham hotspur|ENG|brighton & hove albion|ENG": {
+"date": "2026-12-29",
+"guesses": 0,
+"lang": "en",
+"model": "wrong",
+"names": [
+"Tottenham Hotspur FC",
+"Brighton & Hove Albion FC"
+],
+"result": "1-1",
+"right": [],
+"sim": "3-0",
 "winners": 0
 },
 "EN1|tottenham hotspur|ENG|fulham|ENG": {

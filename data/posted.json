@@ -464,6 +464,14 @@
 "instagram": "https://www.instagram.com/reel/DfYEmULjFxb/",
 "youtube": "https://youtube.com/shorts/AvdJvsMttiU"
 },
+"EN1|fulham|ENG|tottenham hotspur|ENG": {
+"at": "2026-12-30T03:31+03:00",
+"date": "2027-01-06",
+"instagram": "https://www.instagram.com/reel/DhjXpV8ogud/",
+"instagram_at": "2026-12-30T03:31+03:00",
+"instagram_sim": "2-0",
+"lang": "tr"
+},
 "EN1|hull city|ENG|brighton & hove albion|ENG": {
 "at": "2026-11-18T13:51+03:00",
 "date": "2026-11-21",
@@ -1422,7 +1430,10 @@
 "instagram": "https://www.instagram.com/reel/Dhiy10HBLbx/",
 "instagram_at": "2026-12-29T22:09+03:00",
 "instagram_sim": "0-1",
-"lang": "tr"
+"lang": "tr",
+"youtube": "https://youtube.com/shorts/UopwFyvVnFA",
+"youtube_at": "2026-12-30T03:29+03:00",
+"youtube_sim": "0-1"
 },
 "IT1|napoli|ITA|lazio roma|ITA": {
 "at": "2026-11-07T12:30+03:00",
