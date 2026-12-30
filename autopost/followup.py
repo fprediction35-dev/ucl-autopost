@@ -12,7 +12,7 @@ followup.per_day a day, strongest matches first, so YouTube's daily upload limit
 """
 import argparse, datetime as dt, json, pathlib, subprocess, sys, zlib
 from zoneinfo import ZoneInfo
-from . import interest, teams, winners
+from . import interest, leagues, teams, winners
 from .captions import tag
 from .i18n import COMP_NAME, COMP_TAGS, GENERIC_TAGS
 from .platforms import youtube
@@ -30,6 +30,14 @@ TXT = {
                comment="Sıradaki maçların tahmin videoları kanalda: skorunu yaz, maçtan sonra tam bilenleri açıklıyorum 🏆",
                playlist="Tahminimiz Tuttu mu?", tags=["maçsonucu", "skortahmini"],
                disc="Maç öncesi tahmin, gerçek sonuçlar ve Elo tabanlı modelle yapılan bir simülasyondu."),
+    "it": dict(title="IL NOSTRO PRONOSTICO ERA GIUSTO?", model="PRONOSTICO DEL MODELLO", real="RISULTATO REALE", exact="RISULTATO ESATTO!", winner="VINCENTE GIUSTO",
+               wrong="QUESTA VOLTA HA SBAGLIATO", right="HANNO INDOVINATO IL RISULTATO", more="+{n} altri", nobody="Nessuno ha indovinato il risultato esatto",
+               sub="ISCRIVITI", next="Il pronostico della prossima partita è sul canale", yt_title="{m} | Il nostro pronostico era giusto?",
+               pred_link="Video del pronostico prima della partita: {l}",
+               subscribe="🔔 Iscriviti: ogni big match pronosticato prima del fischio d'inizio e verificato dopo la partita",
+               comment="Scrivi il tuo risultato sotto il video della prossima partita 👇 Dopo la partita nomino chi l'ha indovinato 🏆",
+               playlist="Il Nostro Pronostico Era Giusto?", tags=["risultato", "pronosticocalcio"],
+               disc="Il pronostico pre-partita era una simulazione basata su risultati reali e un modello Elo."),
     "en": dict(title="WAS OUR PREDICTION RIGHT?", model="MODEL'S PREDICTION", real="REAL SCORE", exact="EXACT SCORE!", winner="RIGHT WINNER",
                wrong="WRONG THIS TIME", right="GUESSED THE EXACT SCORE", more="+{n} more", nobody="Nobody got the exact score",
                sub="SUBSCRIBE", next="The next match's prediction is on the channel", yt_title="{m} | Was our prediction right?",
@@ -58,7 +66,8 @@ def record_line(lang, done, k):
 
 def setup(k, row, done, cfg, posted=None):
     f = fixture(k, row)
-    lang = row.get("lang") or "tr"
+    # one-language channel (config "language"): the follow-up is in that language even when the prediction video was not
+    lang = leagues.lang(f) if cfg.get("language") else (row.get("lang") or "tr")
     L = TXT.get(lang, TXT["en"])
     names = row.get("names") or [f["h"].split("|")[0].title(), f["a"].split("|")[0].title()]
     home, away = (teams.info(key, n, lang) for key, n in ((f["h"], names[0]), (f["a"], names[1])))

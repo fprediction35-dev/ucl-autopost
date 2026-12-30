@@ -1,8 +1,8 @@
 {
   "handle": "@FootballPredictionGame",
   "timezone": "Europe/Istanbul",
-  "language": "tr",
-  "_language_note": "every new video and caption in this language, whatever the league (2026-12-27: one-language channel, so viewers who land on a video find the rest in their language too). null = the league's own language",
+  "language": "it",
+  "_language_note": "every new video and caption in this language, whatever the league (2026-12-27: one-language channel, so viewers who land on a video find the rest in their language too; 2026-12-31: Italian, the biggest audience). null = the league's own language",
   "max_videos_per_day": 20,
   "priority_teams": [
     "turkey|NAT",
