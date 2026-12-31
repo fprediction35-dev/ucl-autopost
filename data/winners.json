@@ -36,6 +36,22 @@
 "result": "3-2",
 "winners": 0
 },
+"EN1|aston villa|ENG|liverpool|ENG": {
+"date": "2026-12-30",
+"followup": "https://youtube.com/shorts/saiotkllCdI",
+"followup_at": "2026-12-31T03:29+03:00",
+"guesses": 0,
+"lang": "en",
+"model": "wrong",
+"names": [
+"Aston Villa FC",
+"Liverpool FC"
+],
+"result": "2-5",
+"right": [],
+"sim": "2-2",
+"winners": 0
+},
 "EN1|brentford|ENG|arsenal|ENG": {
 "guesses": 0,
 "result": "1-1",
@@ -110,11 +126,39 @@
 "sim": "1-2",
 "winners": 0
 },
+"EN1|fulham|ENG|arsenal|ENG": {
+"date": "2026-12-30",
+"guesses": 0,
+"lang": "en",
+"model": "winner",
+"names": [
+"Fulham FC",
+"Arsenal FC"
+],
+"result": "1-2",
+"right": [],
+"sim": "0-3",
+"winners": 0
+},
 "EN1|hull city|ENG|liverpool|ENG": {
 "date": "2026-12-26",
 "guesses": 0,
 "model": "wrong",
 "result": "1-1",
+"winners": 0
+},
+"EN1|ipswich town|ENG|chelsea|ENG": {
+"date": "2026-12-30",
+"guesses": 0,
+"lang": "en",
+"model": "wrong",
+"names": [
+"Ipswich Town FC",
+"Chelsea FC"
+],
+"result": "0-4",
+"right": [],
+"sim": "1-1",
 "winners": 0
 },
 "EN1|liverpool|ENG|manchester united|ENG": {
@@ -177,6 +221,20 @@
 "result": "2-0",
 "right": [],
 "sim": "2-4",
+"winners": 0
+},
+"EN1|manchester united|ENG|sunderland|ENG": {
+"date": "2026-12-30",
+"guesses": 0,
+"lang": "en",
+"model": "winner",
+"names": [
+"Manchester United FC",
+"Sunderland AFC"
+],
+"result": "2-0",
+"right": [],
+"sim": "3-1",
 "winners": 0
 },
 "EN1|newcastle united|ENG|arsenal|ENG": {
