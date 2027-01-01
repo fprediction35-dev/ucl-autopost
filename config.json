@@ -9,7 +9,14 @@
     "galatasaray|TUR",
     "fenerbahce|TUR",
     "besiktas|TUR",
-    "trabzonspor|TUR"
+    "trabzonspor|TUR",
+    "italy|NAT",
+    "juventus|ITA",
+    "inter|ITA",
+    "ac milan|ITA",
+    "napoli|ITA",
+    "as roma|ITA",
+    "lazio roma|ITA"
   ],
   "duration_seconds": 16,
   "music": "hype",
