@@ -229,6 +229,8 @@
 },
 "EN1|manchester united|ENG|sunderland|ENG": {
 "date": "2026-12-30",
+"followup": "https://youtube.com/shorts/Ae9s-Ccaw8E",
+"followup_at": "2027-01-01T03:59+03:00",
 "guesses": 0,
 "lang": "en",
 "model": "winner",
