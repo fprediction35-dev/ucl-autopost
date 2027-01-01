@@ -123,6 +123,8 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ]; then
             # announce who guessed last days' real scores first (never blocks posting)
             python -m autopost.winners || echo "::warning::winners announcement failed"
+            # weekly: which teams' videos draw the most views (data/team_views.json, a bonus in the match selection)
+            python -m autopost.views || echo "::warning::view stats failed"
             # one video per platform; each platform picks its own strongest open match (config <platform>_selection).
             # Instagram renders separately: its end card says "follow" instead of the YouTube winners promise
             rc=0
@@ -153,18 +155,21 @@ jobs:
         run: |
           [ -f data/posted.json ] || exit 0
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --quiet -- data/posted.json data/winners.json && [ -z "$(git ls-files --others -- data/winners.json)" ] && exit 0
+          git diff --quiet -- data/posted.json data/winners.json data/team_views.json && [ -z "$(git ls-files --others -- data/winners.json data/team_views.json)" ] && exit 0
           MSG="Posted matches ${{ steps.check.outputs.date }}${{ github.event_name == 'schedule' && ' (youtube, instagram)' || '' }}"
           T=$(mktemp -d)
           git show HEAD:data/posted.json > $T/base.json 2>/dev/null || echo '{}' > $T/base.json
           cp data/posted.json $T/mine.json
           [ -f data/winners.json ] && cp data/winners.json $T/winners.json
+          # team_views.json is rewritten whole once a week: this run's copy wins when it changed it
+          git diff --quiet -- data/team_views.json 2>/dev/null && [ -z "$(git ls-files --others -- data/team_views.json)" ] || cp data/team_views.json $T/team_views.json
           # merge this run's changes onto the latest branch state, so a run that pushed in between never loses links
           for i in 1 2 3 4 5; do
             git fetch -q origin "${{ github.ref_name }}" && git reset -q --hard FETCH_HEAD
             python tools/merge_posted.py $T/base.json $T/mine.json data/posted.json
             # winners.json only ever gains matches: keep both sides
             [ -f $T/winners.json ] && python -c "import json,os,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])) if os.path.exists(sys.argv[2]) else {}; b.update(a); open(sys.argv[2],'w').write(json.dumps(b,ensure_ascii=False,indent=0,sort_keys=True))" $T/winners.json data/winners.json && git add data/winners.json
+            [ -f $T/team_views.json ] && cp $T/team_views.json data/team_views.json && git add data/team_views.json
             git add data/posted.json
             git diff --cached --quiet && exit 0
             git commit -qm "$MSG" && git push -q origin HEAD:"${{ github.ref_name }}" && exit 0

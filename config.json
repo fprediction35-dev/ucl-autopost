@@ -51,6 +51,13 @@
   "tiktok_privacy": "PUBLIC_TO_EVERYONE",
   "youtube_channel": "The Best Guessing Game",
   "youtube_channel_id": "UCo9N-6iSUDTBhx8XXKohS6w",
+  "views": {
+    "days": 90,
+    "min_age_days": 3,
+    "every_days": 7,
+    "max_bonus": 3,
+    "_note": "autopost/views.py (weekly, in the slot runs): reads the view counts of past YouTube prediction Shorts; teams whose videos drew 2x/4x/8x the channel median get +1/+2/+3 in autopost/interest.py (data/team_views.json). More of what works, always as new matches: no reuploads"
+  },
   "followup": {
     "youtube": true,
     "per_day": 2,

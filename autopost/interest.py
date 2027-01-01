@@ -3,6 +3,9 @@
 The YouTube slot posts only matches at or above `youtube_selection.min_score` (config.json), best first, a few a day:
 a handful of strong videos does better on Shorts than many ordinary ones.
 """
+import json, pathlib
+
+VIEWS = pathlib.Path(__file__).resolve().parent.parent / "data/team_views.json"
 
 # competition base weight (national teams count via UNL)
 COMP = {"UCL": 2, "UNL": 1, "EN1": 1, "ES1": 1, "TR1": 1, "IT1": 1, "DE1": 1, "UEL": 1,
@@ -52,14 +55,32 @@ def team(k, priority):
     return 3 if k in BIG else 1 if k in MID else 0
 
 
+_views = None
+
+
+def views_bonus(f, cfg):
+    """Teams whose past YouTube videos drew the most views (data/team_views.json, written weekly by autopost/views.py)
+    lift their new matches: the two teams' bonuses added, at most config views.max_bonus."""
+    global _views
+    if _views is None:
+        try:
+            _views = json.loads(VIEWS.read_text(encoding="utf8")).get("teams", {})
+        except (OSError, ValueError):
+            _views = {}
+    b = sum(_views.get(k, {}).get("bonus", 0) for k in (f["h"], f["a"]))
+    return min(b, (cfg.get("views") or {}).get("max_bonus", 3))
+
+
 def score(f, cfg):
     pr = set(cfg.get("priority_teams", []))
     s = COMP.get(f["comp"], 0) + team(f["h"], pr) + team(f["a"], pr)
     if frozenset((f["h"], f["a"])) in DERBIES:
         s += 4
-    return s
+    return s + views_bonus(f, cfg)
 
 
 def why(f, cfg):
     """short label for the run log"""
-    return f"interest {score(f, cfg):g}" + (" derby" if frozenset((f["h"], f["a"])) in DERBIES else "")
+    b = views_bonus(f, cfg)
+    return (f"interest {score(f, cfg):g}" + (" derby" if frozenset((f["h"], f["a"])) in DERBIES else "")
+            + (f" views+{b}" if b else ""))
