@@ -1,0 +1,1225 @@
+{
+ "channel_median": 453,
+ "teams": {
+  "1 fsv mainz 05|GER": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 537,
+   "videos": 1
+  },
+  "1 koln|GER": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "1 union berlin|GER": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "ac milan|ITA": {
+   "bonus": 1,
+   "counted": 10,
+   "median": 1001,
+   "videos": 10
+  },
+  "ac monza|ITA": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "ac sparta praha|CZE": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "acf fiorentina|ITA": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "aek athens|GRE": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "aj auxerre|FRA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 454,
+   "videos": 1
+  },
+  "alanyaspor|TUR": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 57,
+   "videos": 2
+  },
+  "albania|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 99,
+   "videos": 2
+  },
+  "amed|TUR": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "andorra|NAT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "angers sco|FRA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 51,
+   "videos": 1
+  },
+  "armenia|NAT": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 770,
+   "videos": 2
+  },
+  "arsenal|ENG": {
+   "bonus": 0,
+   "counted": 9,
+   "median": 646,
+   "videos": 14
+  },
+  "arsenal|W": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 87,
+   "videos": 2
+  },
+  "as roma|ITA": {
+   "bonus": 1,
+   "counted": 4,
+   "median": 1354,
+   "videos": 4
+  },
+  "as roma|W": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 362,
+   "videos": 1
+  },
+  "aston villa|ENG": {
+   "bonus": 1,
+   "counted": 3,
+   "median": 1049,
+   "videos": 4
+  },
+  "atalanta|ITA": {
+   "bonus": 1,
+   "counted": 3,
+   "median": 1169,
+   "videos": 3
+  },
+  "athletic|ESP": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 200,
+   "videos": 1
+  },
+  "atletico madrid|ESP": {
+   "bonus": 0,
+   "counted": 4,
+   "median": 652,
+   "videos": 7
+  },
+  "augsburg|GER": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "austria wien|W": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "austria|NAT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "az alkmaar|NED": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "azerbaijan|NAT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "barcelona|ESP": {
+   "bonus": 0,
+   "counted": 5,
+   "median": 784,
+   "videos": 7
+  },
+  "barcelona|W": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "bayer leverkusen|GER": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 198,
+   "videos": 4
+  },
+  "bayern munchen|GER": {
+   "bonus": 0,
+   "counted": 3,
+   "median": 499,
+   "videos": 5
+  },
+  "bayern munchen|W": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 279,
+   "videos": 1
+  },
+  "bb erzurumspor|TUR": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "belarus|NAT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "belgium|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 35,
+   "videos": 2
+  },
+  "benfica|POR": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 513,
+   "videos": 1
+  },
+  "benfica|W": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 162,
+   "videos": 2
+  },
+  "besiktas|TUR": {
+   "bonus": 0,
+   "counted": 6,
+   "median": 645,
+   "videos": 7
+  },
+  "bologna 1909|ITA": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "borussia dortmund|GER": {
+   "bonus": 0,
+   "counted": 6,
+   "median": 900,
+   "videos": 7
+  },
+  "borussia monchengladbach|GER": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "bosnia and herzegovina|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 392,
+   "videos": 2
+  },
+  "bournemouth|ENG": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 344,
+   "videos": 4
+  },
+  "brentford|ENG": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 866,
+   "videos": 4
+  },
+  "brighton & hove albion|ENG": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 340,
+   "videos": 4
+  },
+  "brugge|BEL": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "bulgaria|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 238,
+   "videos": 2
+  },
+  "ca osasuna|ESP": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 200,
+   "videos": 1
+  },
+  "cagliari calcio|ITA": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "caykur rizespor|TUR": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 346,
+   "videos": 2
+  },
+  "celtic|SCO": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "chelsea|ENG": {
+   "bonus": 0,
+   "counted": 5,
+   "median": 228,
+   "videos": 11
+  },
+  "chelsea|W": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 336,
+   "videos": 1
+  },
+  "como 1907|ITA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 428,
+   "videos": 4
+  },
+  "corum|TUR": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "coventry city|ENG": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 3
+  },
+  "croatia|NAT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "crystal palace|ENG": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 4
+  },
+  "cyprus|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 111,
+   "videos": 2
+  },
+  "czechia|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 57,
+   "videos": 2
+  },
+  "denmark|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 535,
+   "videos": 2
+  },
+  "deportivo alaves|ESP": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "eintracht frankfurt|GER": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 146,
+   "videos": 1
+  },
+  "elche|ESP": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "england|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 36,
+   "videos": 2
+  },
+  "es troyes ac|FRA": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "estonia|NAT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "everton|ENG": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 54,
+   "videos": 3
+  },
+  "eyupspor|TUR": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "faroe islands|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 101,
+   "videos": 2
+  },
+  "fenerbahce|TUR": {
+   "bonus": 1,
+   "counted": 8,
+   "median": 1051,
+   "videos": 8
+  },
+  "ferencvarosi tc|HUN": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "finland|NAT": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 412,
+   "videos": 2
+  },
+  "france|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 51,
+   "videos": 2
+  },
+  "freiburg|GER": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 232,
+   "videos": 2
+  },
+  "frosinone calcio|ITA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 289,
+   "videos": 2
+  },
+  "fulham|ENG": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 452,
+   "videos": 4
+  },
+  "galatasaray|TUR": {
+   "bonus": 1,
+   "counted": 5,
+   "median": 1268,
+   "videos": 5
+  },
+  "gaziantep|TUR": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "genclerbirligi|TUR": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "genoa cfc|ITA": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "georgia|NAT": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 232,
+   "videos": 2
+  },
+  "germany|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 667,
+   "videos": 2
+  },
+  "getafe|ESP": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 3
+  },
+  "gibraltar|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 106,
+   "videos": 2
+  },
+  "goztepe|TUR": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 39,
+   "videos": 1
+  },
+  "greece|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 185,
+   "videos": 2
+  },
+  "hacken|W": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 220,
+   "videos": 1
+  },
+  "hamburger sv|GER": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 255,
+   "videos": 2
+  },
+  "hapoel be'er sheva|ISR": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 1004,
+   "videos": 1
+  },
+  "hb køge|W": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 97,
+   "videos": 2
+  },
+  "hull city|ENG": {
+   "bonus": 1,
+   "counted": 3,
+   "median": 982,
+   "videos": 3
+  },
+  "hungary|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 236,
+   "videos": 2
+  },
+  "iceland|NAT": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 205,
+   "videos": 2
+  },
+  "inter|ITA": {
+   "bonus": 1,
+   "counted": 7,
+   "median": 1006,
+   "videos": 8
+  },
+  "inter|W": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 555,
+   "videos": 1
+  },
+  "ipswich town|ENG": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 3
+  },
+  "israel|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 434,
+   "videos": 2
+  },
+  "istanbul basaksehir|TUR": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 39,
+   "videos": 1
+  },
+  "italy|NAT": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 84,
+   "videos": 2
+  },
+  "juventus|ITA": {
+   "bonus": 0,
+   "counted": 6,
+   "median": 743,
+   "videos": 8
+  },
+  "juventus|W": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 131,
+   "videos": 2
+  },
+  "kasimpasa|TUR": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 65,
+   "videos": 2
+  },
+  "kazakhstan|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 274,
+   "videos": 2
+  },
+  "kocaelispor|TUR": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 249,
+   "videos": 2
+  },
+  "konyaspor|TUR": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 341,
+   "videos": 2
+  },
+  "kosovo|NAT": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 426,
+   "videos": 2
+  },
+  "lask|AUT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "latvia|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 389,
+   "videos": 2
+  },
+  "lazio roma|ITA": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 3
+  },
+  "le havre ac|FRA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 34,
+   "videos": 1
+  },
+  "le mans|FRA": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "lech poznan|POL": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 513,
+   "videos": 1
+  },
+  "leeds united|ENG": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 892,
+   "videos": 4
+  },
+  "lens|FRA": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "liechtenstein|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 71,
+   "videos": 2
+  },
+  "lille osc|FRA": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 786,
+   "videos": 2
+  },
+  "lithuania|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 324,
+   "videos": 1
+  },
+  "liverpool|ENG": {
+   "bonus": 1,
+   "counted": 9,
+   "median": 924,
+   "videos": 12
+  },
+  "lorient|FRA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 34,
+   "videos": 1
+  },
+  "luxembourg|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 101,
+   "videos": 2
+  },
+  "malta|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 504,
+   "videos": 1
+  },
+  "manchester city|ENG": {
+   "bonus": 1,
+   "counted": 11,
+   "median": 945,
+   "videos": 13
+  },
+  "manchester city|W": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 220,
+   "videos": 1
+  },
+  "manchester united|ENG": {
+   "bonus": 0,
+   "counted": 6,
+   "median": 716,
+   "videos": 9
+  },
+  "moldova|NAT": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 300,
+   "videos": 2
+  },
+  "monaco|FRA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 44,
+   "videos": 2
+  },
+  "montenegro|NAT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "napoli|ITA": {
+   "bonus": 0,
+   "counted": 4,
+   "median": 721,
+   "videos": 6
+  },
+  "netherlands|NAT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "newcastle united|ENG": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 5
+  },
+  "nordsjælland|DEN": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 452,
+   "videos": 1
+  },
+  "north macedonia|NAT": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 224,
+   "videos": 2
+  },
+  "northern ireland|NAT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "norway|NAT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "nottingham forest|ENG": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 790,
+   "videos": 3
+  },
+  "ogc nice|FRA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 51,
+   "videos": 1
+  },
+  "oh leuven|W": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "ol lyonnes|W": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 431,
+   "videos": 2
+  },
+  "olympiakos|GRE": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 245,
+   "videos": 2
+  },
+  "olympique lyonnais|FRA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 31,
+   "videos": 3
+  },
+  "olympique marseille|FRA": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 464,
+   "videos": 3
+  },
+  "omonia nikosia|CYP": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 922,
+   "videos": 1
+  },
+  "paderborn 07|GER": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 146,
+   "videos": 1
+  },
+  "paris saint-germain|FRA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 1087,
+   "videos": 2
+  },
+  "paris saint-germain|W": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 336,
+   "videos": 1
+  },
+  "paris|FRA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 454,
+   "videos": 1
+  },
+  "paris|W": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 405,
+   "videos": 1
+  },
+  "parma calcio 1913|ITA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 34,
+   "videos": 2
+  },
+  "poland|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 72,
+   "videos": 2
+  },
+  "porto|POR": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "portugal|NAT": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 892,
+   "videos": 2
+  },
+  "psv eindhoven|NED": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 234,
+   "videos": 2
+  },
+  "rayo vallecano|ESP": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 757,
+   "videos": 1
+  },
+  "rb leipzig|GER": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 262,
+   "videos": 3
+  },
+  "rc celta vigo|ESP": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 980,
+   "videos": 2
+  },
+  "rc deportivo la coruna|ESP": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 887,
+   "videos": 2
+  },
+  "rc strasbourg|FRA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 442,
+   "videos": 1
+  },
+  "rcd espanyol barcelona|ESP": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "real betis|ESP": {
+   "bonus": 1,
+   "counted": 2,
+   "median": 1004,
+   "videos": 3
+  },
+  "real madrid|ESP": {
+   "bonus": 1,
+   "counted": 7,
+   "median": 1000,
+   "videos": 8
+  },
+  "real madrid|W": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 555,
+   "videos": 1
+  },
+  "real sociedad|ESP": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 319,
+   "videos": 2
+  },
+  "republic of ireland|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 69,
+   "videos": 2
+  },
+  "romania|NAT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "sabah|AZE": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 386,
+   "videos": 2
+  },
+  "samsunspor|TUR": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "san marino|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 114,
+   "videos": 2
+  },
+  "schalke 04|GER": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 101,
+   "videos": 2
+  },
+  "scotland|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 102,
+   "videos": 2
+  },
+  "serbia|NAT": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 548,
+   "videos": 2
+  },
+  "servette|W": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 349,
+   "videos": 1
+  },
+  "sevilla|ESP": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 888,
+   "videos": 1
+  },
+  "shakhtar donetsk|UKR": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "slavia praha|CZE": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "slovakia|NAT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "slovenia|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 13,
+   "videos": 2
+  },
+  "spain|NAT": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 84,
+   "videos": 2
+  },
+  "sporting cp|POR": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 1074,
+   "videos": 1
+  },
+  "stade brestois 29|FRA": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "stade rennais|FRA": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "sunderland|ENG": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 235,
+   "videos": 6
+  },
+  "sv 07 elversberg|GER": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "sv werder bremen|GER": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 889,
+   "videos": 2
+  },
+  "sweden|NAT": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 497,
+   "videos": 2
+  },
+  "switzerland|NAT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "torino|ITA": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "tottenham hotspur|ENG": {
+   "bonus": 0,
+   "counted": 5,
+   "median": 785,
+   "videos": 8
+  },
+  "toulouse|FRA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 442,
+   "videos": 1
+  },
+  "trabzonspor|TUR": {
+   "bonus": 0,
+   "counted": 2,
+   "median": 212,
+   "videos": 4
+  },
+  "tsg 1899 hoffenheim|GER": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "turkey|NAT": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "udinese calcio|ITA": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "ukraine|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 72,
+   "videos": 2
+  },
+  "us lecce|ITA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 42,
+   "videos": 2
+  },
+  "us sassuolo calcio|ITA": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "valencia|ESP": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 1024,
+   "videos": 1
+  },
+  "venezia|ITA": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 287,
+   "videos": 2
+  },
+  "vfb stuttgart|GER": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 206,
+   "videos": 2
+  },
+  "viking|NOR": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 2
+  },
+  "villarreal|ESP": {
+   "bonus": 0,
+   "counted": 0,
+   "median": 0,
+   "videos": 1
+  },
+  "wales|NAT": {
+   "bonus": 0,
+   "counted": 1,
+   "median": 141,
+   "videos": 2
+  }
+ },
+ "updated": "2027-01-01",
+ "videos": 250
+}
