@@ -151,6 +151,8 @@
 },
 "EN1|ipswich town|ENG|chelsea|ENG": {
 "date": "2026-12-30",
+"followup": "https://youtube.com/shorts/c22DfyJmx4g",
+"followup_at": "2027-01-01T03:24+03:00",
 "guesses": 0,
 "lang": "en",
 "model": "wrong",
